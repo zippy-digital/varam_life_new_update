@@ -1,0 +1,551 @@
+.therapist-page {
+  overflow: hidden;
+  background: var(--varam-cream);
+}
+
+.therapist-page .therapist-hero {
+  min-height: clamp(620px, calc(100svh - 86px), 760px);
+  margin: 0;
+  padding: clamp(52px, 6vw, 88px) max(7%, calc((100vw - 1200px) / 2));
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(36px, 6vw, 82px);
+  background: var(--varam-chocolate);
+}
+
+.therapist-page .therapist-hero > img {
+  display: block;
+  justify-self: center;
+  width: min(100%, 510px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid color-mix(in srgb, var(--varam-light-cream) 38%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--varam-light-cream), #f0d4a9);
+  box-shadow: 0 22px 56px color-mix(in srgb, #160e09 28%, transparent);
+}
+
+.therapist-page .builder-image-text-copy {
+  max-width: 600px;
+}
+
+.therapist-page .builder-image-text-copy h1 {
+  margin: 20px 0;
+  color: var(--varam-light-cream);
+  font-size: clamp(50px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -1.8px;
+}
+
+.therapist-page .therapist-hero .eyebrow {
+  color: #f0d4a9;
+}
+
+.therapist-page .builder-image-text-copy p {
+  max-width: 540px;
+  margin: 0;
+  color: color-mix(in srgb, var(--varam-light-cream) 88%, transparent);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.therapist-page .builder-text-section {
+  padding: clamp(76px, 8vw, 108px) max(7%, calc((100vw - 1200px) / 2));
+  background: var(--varam-light-cream);
+}
+
+.therapist-page .builder-text-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.therapist-page .builder-text-inner h2 {
+  margin: 16px 0 22px;
+  color: var(--varam-chocolate);
+  font-size: clamp(38px, 4.7vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+}
+
+.therapist-page .builder-text-inner p {
+  color: var(--varam-deep-brown);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.therapist-page .builder-text-inner > p + p {
+  margin-top: 18px;
+}
+
+.therapist-page .builder-text-inner > p:first-of-type {
+  color: var(--varam-chocolate);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.therapist-page .builder-section-heading {
+  max-width: 1200px;
+  margin: 0 auto clamp(32px, 4vw, 48px);
+  text-align: left;
+}
+
+.therapist-page .builder-section-heading h2 {
+  max-width: 960px;
+  margin: 14px 0 0;
+  color: var(--varam-chocolate);
+  font-size: clamp(38px, 4.7vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+}
+
+.therapist-page .builder-cards-section {
+  padding: clamp(76px, 8vw, 108px) max(6%, calc((100vw - 1200px) / 2));
+}
+
+.therapist-page .therapist-specialisms-section,
+.therapist-page .therapist-qualifications-section {
+  background: var(--varam-light-cream);
+}
+
+.therapist-page .therapist-experience-section,
+.therapist-page .therapist-accreditations-section {
+  background: var(--varam-cream);
+}
+
+.therapist-page .builder-cards-section .service-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.therapist-page .builder-cards-section .service-card {
+  height: 100%;
+  min-width: 0;
+  border: 1px solid var(--varam-soft-border);
+  border-radius: 18px;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--varam-chocolate) 7%, transparent);
+}
+
+.therapist-page .therapist-specialisms-section .service-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.therapist-page .therapist-specialisms-section .service-card {
+  min-height: 290px;
+  padding: 28px;
+  background: var(--varam-cream);
+}
+
+.therapist-specialisms-section .service-number {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--varam-terracotta);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.therapist-specialty-icon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  border: 1px solid var(--varam-soft-border);
+  border-radius: 50%;
+  color: var(--varam-terracotta);
+  background: var(--varam-light-cream);
+}
+
+.therapist-page .therapist-specialisms-section .service-card h3 {
+  margin: 0 0 12px;
+  color: var(--varam-chocolate);
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.therapist-page .therapist-specialisms-section .service-card p {
+  margin: 0;
+  color: var(--varam-deep-brown);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.therapist-page .therapist-experience-section .service-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  counter-reset: therapist-experience;
+}
+
+.therapist-page .therapist-experience-section .service-card {
+  min-height: 220px;
+  padding: 28px;
+  background: var(--varam-light-cream);
+  counter-increment: therapist-experience;
+}
+
+.therapist-page .therapist-experience-section .service-card::before {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--varam-terracotta);
+  content: counter(therapist-experience, decimal-leading-zero);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.therapist-page .therapist-experience-section .service-card h3 {
+  margin: 0 0 12px;
+  color: var(--varam-chocolate);
+  font-size: 23px;
+  line-height: 1.22;
+}
+
+.therapist-page .therapist-experience-section .service-card p {
+  margin: 0;
+  color: var(--varam-deep-brown);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.therapist-page .therapist-qualifications-section .service-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.therapist-page .therapist-qualification-card {
+  min-height: 165px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 16px;
+  background: var(--varam-cream);
+}
+
+.therapist-qualification-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--varam-terracotta);
+}
+
+.therapist-page .therapist-qualification-card h3 {
+  margin: 0;
+  color: var(--varam-chocolate);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.therapist-page .therapist-accreditations-section .service-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.therapist-page .therapist-accreditations-section .builder-certificate-card {
+  padding: 24px;
+  background: var(--varam-light-cream);
+}
+
+.therapist-page .therapist-accreditations-section .builder-certificate-card > img {
+  height: clamp(250px, 28vw, 360px);
+  margin-bottom: 22px;
+  border-radius: 10px;
+}
+
+.therapist-page .therapist-accreditations-section .builder-certificate-card h3 {
+  margin: 0 0 10px;
+  color: var(--varam-chocolate);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.therapist-page .therapist-accreditations-section .builder-certificate-card p {
+  margin: 0;
+  color: var(--varam-deep-brown);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.therapist-page .builder-certificate-card > img {
+  width: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.therapist-work-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(76px, 8vw, 108px) max(6%, calc((100vw - 1200px) / 2));
+  background: var(--varam-cream);
+}
+
+.therapist-work-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.therapist-work-heading {
+  margin: 0 auto clamp(32px, 4vw, 48px);
+  text-align: left;
+}
+
+.therapist-work-eyebrow {
+  display: inline-block;
+  color: var(--varam-terracotta);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.therapist-page .therapist-work-heading h2 {
+  max-width: 860px;
+  margin: 14px 0 0;
+  color: var(--varam-chocolate);
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -1.4px;
+}
+
+.therapist-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+
+.therapist-work-card {
+  min-width: 0;
+  min-height: 270px;
+  padding: clamp(24px, 3vw, 40px) clamp(22px, 3vw, 42px);
+  display: grid;
+  grid-template-columns: clamp(96px, 12vw, 150px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 2vw, 38px);
+  border: 1px solid var(--varam-soft-border);
+  border-radius: 18px;
+  background: var(--varam-light-cream);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--varam-chocolate) 7%, transparent);
+}
+
+.therapist-work-icon {
+  position: relative;
+  width: clamp(96px, 12vw, 150px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--varam-cream);
+}
+
+.therapist-work-icon::after {
+  position: absolute;
+  inset: -5px -7px 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--varam-terracotta) 55%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.therapist-work-icon img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(35%) sepia(32%) saturate(1022%) hue-rotate(344deg) brightness(92%) contrast(89%);
+}
+
+.therapist-work-card-copy {
+  min-width: 0;
+}
+
+.therapist-work-number {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+  color: var(--varam-terracotta);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.therapist-work-number > span:last-child {
+  width: min(135px, 45%);
+  height: 1px;
+  background: var(--varam-terracotta);
+}
+
+.therapist-work-card h3 {
+  margin: 0 0 12px;
+  color: var(--varam-chocolate);
+  font-size: clamp(24px, 2.35vw, 34px);
+  line-height: 1.2;
+}
+
+.therapist-work-card p {
+  margin: 0 0 20px;
+  color: var(--varam-deep-brown);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.therapist-work-link {
+  min-height: 52px;
+  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 2px solid var(--varam-terracotta);
+  border-radius: 999px;
+  color: var(--varam-chocolate);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.therapist-work-link:hover {
+  color: var(--varam-light-cream);
+  background: var(--varam-terracotta);
+  transform: translateY(-1px);
+}
+
+.therapist-work-link:focus-visible {
+  outline: 3px solid #52613c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .therapist-page .therapist-hero {
+    min-height: 0;
+    padding: 48px 7% 58px;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .therapist-page .therapist-hero > img {
+    width: min(90%, 430px);
+    grid-row: 1;
+  }
+
+  .therapist-page .builder-image-text-copy {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    grid-row: 2;
+  }
+
+  .therapist-page .builder-cards-section,
+  .therapist-page .builder-text-section {
+    padding: 72px 7%;
+  }
+
+  .therapist-work-section {
+    padding-right: 7%;
+    padding-left: 7%;
+  }
+
+  .therapist-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .therapist-work-card {
+    min-height: 250px;
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  .therapist-work-icon {
+    width: 130px;
+  }
+
+  .therapist-page .builder-cards-section .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .therapist-page .therapist-hero {
+    gap: 18px;
+    padding: 36px 7% 48px;
+  }
+
+  .therapist-page .therapist-hero > img {
+    width: min(100%, 360px);
+  }
+
+  .therapist-page .builder-image-text-copy h1 {
+    margin: 14px 0;
+    font-size: 42px;
+  }
+
+  .therapist-page .builder-image-text-copy p {
+    font-size: 14px;
+  }
+
+  .therapist-page .builder-cards-section,
+  .therapist-page .builder-text-section {
+    padding: 64px 7%;
+  }
+
+  .therapist-work-section {
+    padding: 52px 7%;
+  }
+
+  .therapist-work-eyebrow {
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .therapist-work-card {
+    min-height: 0;
+    padding: 22px;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 18px;
+    border-radius: 18px;
+  }
+
+  .therapist-work-icon {
+    width: 74px;
+  }
+
+  .therapist-work-number {
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+
+  .therapist-work-card h3 {
+    margin-bottom: 8px;
+    font-size: 23px;
+  }
+
+  .therapist-work-card p {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+
+  .therapist-work-link {
+    min-height: 44px;
+    padding: 8px 16px;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .therapist-page .builder-section-heading {
+    margin-bottom: 28px;
+  }
+
+  .therapist-page .builder-certificate-card > img {
+    height: 280px;
+  }
+
+  .therapist-page .builder-cards-section .service-grid {
+    grid-template-columns: 1fr;
+  }
+}

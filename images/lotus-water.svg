@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="400" y1="0" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1d5"/>
+      <stop offset=".58" stop-color="#f7e6c2"/>
+      <stop offset="1" stop-color="#e4b47e"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 240 -280 0 535 190)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f0c98e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="400" y1="355" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d6b17e" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#a45e35" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="490" y1="95" x2="490" y2="335" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff8e9"/>
+      <stop offset=".58" stop-color="#f4d3a6"/>
+      <stop offset="1" stop-color="#cf8b59"/>
+    </linearGradient>
+    <linearGradient id="petal-warm" x1="480" y1="145" x2="480" y2="345" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4d4a9"/>
+      <stop offset="1" stop-color="#b96c3d"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#88764b"/>
+      <stop offset="1" stop-color="#4f5132"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v600H0z"/>
+  <path fill="url(#sun)" d="M0 0h800v600H0z"/>
+  <path fill="#fff8e9" fill-opacity=".26" d="M0 328c147-21 260-7 389 2 155 11 265-18 411-8v104H0z"/>
+  <path fill="url(#water)" d="M0 350h800v250H0z"/>
+  <g stroke="#fff4dd" stroke-linecap="round" opacity=".58">
+    <path d="M0 390c94-16 177-13 264-3m334 4c68-10 134-9 202 1" stroke-width="3"/>
+    <path d="M35 431c74-10 128-7 196 0m350 7c77-10 139-8 197 1" stroke-width="2"/>
+    <path d="M0 486c102-9 161-7 250 3m365-1c70-8 120-7 185 0" stroke-width="2"/>
+    <path d="M89 530c70-7 131-4 188 2m276-8c76-5 126-3 190 4" stroke-width="2"/>
+  </g>
+  <g opacity=".82">
+    <path fill="url(#leaf)" d="M498 344c-70-34-152-31-221 11 62 32 150 34 221-11Z"/>
+    <path fill="#737047" d="M498 344c54-44 133-54 205-26-41 47-128 67-205 26Z"/>
+    <path stroke="#d7bb83" stroke-width="2" d="M498 344c-61-6-127-2-194 11m194-11c62-16 126-24 181-24"/>
+  </g>
+  <g stroke="#a45e35" stroke-linejoin="round" stroke-width="3">
+    <path fill="url(#petal)" d="M492 326c-91-55-133-143-89-220 56 34 100 117 89 220Z"/>
+    <path fill="url(#petal)" d="M493 326c-39-105-24-193 28-238 42 69 36 167-28 238Z"/>
+    <path fill="url(#petal)" d="M493 326c-1-105 43-184 106-201 20 82-21 170-106 201Z"/>
+    <path fill="url(#petal)" d="M494 326c36-89 105-142 174-133-10 78-83 140-174 133Z"/>
+    <path fill="url(#petal-warm)" d="M493 330c-93-20-158-70-163-127 69-2 137 48 163 127Z"/>
+    <path fill="url(#petal-warm)" d="M493 330c-57-67-116-100-184-87 23 67 96 107 184 87Z"/>
+    <path fill="url(#petal-warm)" d="M494 330c86-27 159-17 203 27-54 44-139 36-203-27Z"/>
+    <path fill="url(#petal-warm)" d="M493 330c66-54 135-68 192-41-37 60-115 79-192 41Z"/>
+    <path fill="#d79a5e" d="M419 318c42 17 102 20 151 0-22 35-48 53-76 53-29 0-55-18-75-53Z"/>
+  </g>
+  <g fill="#b7793f">
+    <circle cx="480" cy="284" r="5"/>
+    <circle cx="493" cy="277" r="5"/>
+    <circle cx="506" cy="284" r="5"/>
+    <circle cx="486" cy="294" r="4"/>
+    <circle cx="500" cy="294" r="4"/>
+  </g>
+  <g stroke="#fff1d5" stroke-linecap="round" opacity=".75">
+    <path d="M317 388c53-13 100-11 149 0m-147 11c43-7 77-6 114 1" stroke-width="3"/>
+    <path d="M477 399c51-15 104-14 158-2m-146 13c40-8 71-7 106 0" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7E6C2">
+  <meta name="description" content="Read thoughtful perspectives from Varam Life Reset.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=1">
+  <title>Insight | Varam Life Reset</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=booking-modal-2">
+  <script defer src="assets/js/site.js?v=booking-modal-4"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/insight-components.js"></script>
+  <script defer src="assets/js/insight.js"></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main class="insight-detail-page">
+    <div class="insight-detail-shell">
+      <a class="insight-back-link" href="insights.html">← Back to all insights</a>
+      <p class="insight-detail-status" id="insight-detail-status" role="status" aria-live="polite">Loading article…</p>
+      <article class="insight-detail" id="insight-detail" hidden>
+        <header class="insight-detail-header">
+          <span class="insight-category" id="insight-category"></span>
+          <h1 id="insight-title"></h1>
+          <p class="insight-detail-excerpt" id="insight-excerpt"></p>
+          <div class="insight-detail-meta" id="insight-meta"></div>
+        </header>
+        <img class="insight-detail-cover" id="insight-cover" alt="" hidden>
+        <div class="insight-article-body" id="insight-body"></div>
+        <footer class="insight-detail-footer">
+          <div class="insight-tags" id="insight-tags"></div>
+          <button class="button button-outline" id="insight-share" type="button">Share this article ↗</button>
+        </footer>
+      </article>
+      <section class="insight-related" id="insight-related" hidden aria-labelledby="insight-related-title">
+        <div class="insights-library-heading">
+          <div><span class="eyebrow">KEEP EXPLORING</span><h2 id="insight-related-title">More from the journal</h2></div>
+          <a class="text-link" href="insights.html">All insights ↗</a>
+        </div>
+        <p class="insight-related-status" id="insight-related-status" role="status" hidden></p>
+        <div class="insights-grid" id="insight-related-list"></div>
+      </section>
+    </div>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

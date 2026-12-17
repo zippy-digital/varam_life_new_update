@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7E6C2">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=1">
+  <title>Manage Reviews | Varam Life Reset</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script defer src="../assets/js/site.js?v=insights-1"></script>
+  <script defer src="../assets/js/api.js"></script>
+  <script defer src="../assets/js/admin-reviews.js"></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main class="admin-page section admin-reviews-page">
+    <div class="admin-reviews-header">
+      <div>
+        <a href="dashboard.html" class="text-link">← Back to Dashboard</a>
+        <span class="eyebrow">VARAM LIFE RESET · ADMINISTRATOR</span>
+        <h1>Manage reviews</h1>
+        <p>Approve reviews before they appear publicly, or reject and remove reviews.</p>
+      </div>
+      <a class="button button-outline" href="../index.html">View website</a>
+    </div>
+    <p class="notice admin-reviews-status" id="admin-reviews-status" role="status" hidden></p>
+    <section class="admin-panel admin-reviews-panel" aria-label="Client reviews">
+      <div class="admin-reviews-toolbar">
+        <label for="review-status-filter">Show reviews</label>
+        <select id="review-status-filter">
+          <option value="all">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div id="admin-review-list" class="admin-review-list">
+        <p class="admin-empty-text">Loading reviews…</p>
+      </div>
+      <button class="button button-outline admin-review-load-more" id="admin-load-more" type="button" hidden>Load more reviews</button>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

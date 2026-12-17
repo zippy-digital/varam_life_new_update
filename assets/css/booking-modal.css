@@ -1,0 +1,947 @@
+.session-booking-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: #fff7e8;
+  background: transparent;
+  opacity: 0;
+  scale: 0.985;
+  transition:
+    opacity 420ms ease,
+    scale 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    display 620ms allow-discrete,
+    overlay 620ms allow-discrete;
+}
+
+.session-booking-dialog[open] {
+  opacity: 1;
+  scale: 1;
+}
+
+.session-booking-dialog::backdrop {
+  background-color: rgba(18, 19, 20, 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 520ms ease,
+    backdrop-filter 520ms ease,
+    display 520ms allow-discrete,
+    overlay 520ms allow-discrete;
+}
+
+.session-booking-dialog[open]::backdrop {
+  background-color: rgba(18, 19, 20, 0.62);
+  backdrop-filter: blur(7px);
+}
+
+@starting-style {
+  .session-booking-dialog[open] {
+    opacity: 0;
+    scale: 1.025;
+  }
+
+  .session-booking-dialog[open]::backdrop {
+    background-color: rgba(18, 19, 20, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+.session-booking-scene {
+  --scene-sky-top: #e2a35f;
+  --scene-sky-bottom: #f5d59a;
+  --scene-glow: #fff0b0;
+  --scene-ridge: #75654a;
+  --scene-ridge-deep: #493c31;
+  --scene-water: #81654f;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, var(--scene-sky-top), var(--scene-sky-bottom) 60%, #846b59);
+  transform: scale(1.035);
+  transition: background 700ms ease, transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.session-booking-dialog[open] .session-booking-scene {
+  transform: scale(1);
+}
+
+@starting-style {
+  .session-booking-dialog[open] .session-booking-scene {
+    transform: scale(1.065);
+  }
+}
+
+.session-booking-scene::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 79% 28%, var(--scene-glow) 0, transparent 27%),
+    linear-gradient(180deg, transparent 48%, rgba(52, 39, 31, 0.18));
+  content: "";
+  transition: background 700ms ease;
+}
+
+.session-booking-scene[data-time-of-day="morning"] {
+  --scene-sky-top: #b7c9c8;
+  --scene-sky-bottom: #f5d4a0;
+  --scene-glow: #fff2ca;
+  --scene-ridge: #6f806a;
+  --scene-ridge-deep: #465d50;
+  --scene-water: #65817d;
+}
+
+.session-booking-scene[data-time-of-day="day"] {
+  --scene-sky-top: #85b7c7;
+  --scene-sky-bottom: #e7d19a;
+  --scene-glow: #fff5c3;
+  --scene-ridge: #78845c;
+  --scene-ridge-deep: #4a654c;
+  --scene-water: #557c82;
+}
+
+.session-booking-scene[data-time-of-day="sunset"] {
+  --scene-sky-top: #7d6678;
+  --scene-sky-bottom: #efa25e;
+  --scene-glow: #fff0b2;
+  --scene-ridge: #72564b;
+  --scene-ridge-deep: #413739;
+  --scene-water: #5a5861;
+}
+
+.session-booking-scene[data-time-of-day="night"] {
+  --scene-sky-top: #111d37;
+  --scene-sky-bottom: #434a67;
+  --scene-glow: #d7d4be;
+  --scene-ridge: #36445a;
+  --scene-ridge-deep: #202b42;
+  --scene-water: #222f48;
+}
+
+.session-booking-stars {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff8dc 48%, transparent 52%),
+    radial-gradient(1px 1px at 28% 11%, #fff8dc 48%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 43% 24%, #fff8dc 48%, transparent 52%),
+    radial-gradient(1px 1px at 65% 12%, #fff8dc 48%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 91% 19%, #fff8dc 48%, transparent 52%),
+    radial-gradient(1px 1px at 83% 38%, #fff8dc 48%, transparent 52%);
+  transition: opacity 700ms ease;
+}
+
+.session-booking-scene[data-time-of-day="night"] .session-booking-stars {
+  opacity: 0.86;
+}
+
+.session-booking-landscape {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.session-booking-orb {
+  position: absolute;
+  top: 18%;
+  right: 15%;
+  width: clamp(76px, 11vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--scene-glow);
+  box-shadow: 0 0 65px 22px color-mix(in srgb, var(--scene-glow) 58%, transparent);
+  transition: background 700ms ease, box-shadow 700ms ease;
+}
+
+.session-booking-scene[data-time-of-day="night"] .session-booking-orb {
+  box-shadow: 0 0 48px 14px rgba(224, 225, 238, 0.18);
+  clip-path: ellipse(47% 50% at 45% 50%);
+}
+
+.session-booking-ridge {
+  position: absolute;
+  right: -5%;
+  bottom: 17%;
+  left: -5%;
+  height: 47%;
+  background: linear-gradient(160deg, var(--scene-ridge), var(--scene-ridge-deep));
+  clip-path: polygon(0 53%, 10% 39%, 20% 55%, 32% 28%, 42% 52%, 54% 17%, 68% 47%, 80% 30%, 92% 50%, 100% 39%, 100% 100%, 0 100%);
+  transition: background 700ms ease;
+}
+
+.session-booking-water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 28%;
+  background:
+    repeating-linear-gradient(176deg, transparent 0 15px, rgba(255, 238, 202, 0.13) 16px 17px, transparent 18px 34px),
+    linear-gradient(180deg, color-mix(in srgb, var(--scene-water) 66%, transparent), var(--scene-water));
+  transition: background 700ms ease;
+}
+
+.session-booking-clock {
+  position: absolute;
+  z-index: 1;
+  top: clamp(28px, 6vh, 68px);
+  right: clamp(28px, 5vw, 76px);
+  display: grid;
+  justify-items: end;
+  color: #fff9ee;
+  text-align: right;
+  text-shadow: 0 2px 18px rgba(24, 21, 22, 0.45);
+}
+
+.session-booking-clock-date {
+  font-family: var(--font-ui);
+  font-size: clamp(13px, 1.3vw, 18px);
+  font-weight: 500;
+}
+
+.session-booking-clock-time {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-family: var(--font-ui);
+  line-height: 1;
+}
+
+.session-booking-clock-time strong {
+  font-size: clamp(54px, 8vw, 112px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+
+.session-booking-clock-time small {
+  font-size: clamp(16px, 2vw, 25px);
+  font-weight: 500;
+}
+
+.session-booking-clock-zone,
+.session-booking-scene-label {
+  margin-top: 9px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.session-booking-scene-label {
+  max-width: 260px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.session-booking-panel {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: clamp(20px, 3vw, 44px);
+  display: flex;
+  width: min(900px, calc(100vw - 440px));
+  max-height: calc(100% - 56px);
+  flex-direction: column;
+  overflow-y: auto;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(255, 241, 213, 0.25);
+  border-radius: 24px;
+  background: rgba(43, 37, 34, 0.76);
+  box-shadow: 0 24px 80px rgba(18, 16, 16, 0.3);
+  backdrop-filter: blur(22px) saturate(115%);
+  opacity: 0;
+  translate: 0 18px;
+  transform: translateY(-50%);
+  transition:
+    opacity 440ms ease 80ms,
+    translate 620ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms;
+}
+
+.session-booking-dialog[open] .session-booking-panel {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .session-booking-dialog[open] .session-booking-panel {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+.session-booking-header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 42px 18px 0;
+  border-bottom: 1px solid rgba(255, 241, 213, 0.2);
+}
+
+.session-booking-kicker,
+.session-booking-section-title > span {
+  color: #e9c58f;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.session-booking-header h2 {
+  margin: 6px 0 4px;
+  color: #fff7e8;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.session-booking-header p {
+  margin: 0;
+  color: rgba(255, 247, 232, 0.78);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.session-booking-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 241, 213, 0.3);
+  border-radius: 50%;
+  color: #fff7e8;
+  background: rgba(255, 241, 213, 0.1);
+  font: 28px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.session-booking-stepper {
+  display: flex;
+  gap: 22px;
+  margin: 16px 0 20px;
+  color: rgba(255, 247, 232, 0.56);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.session-booking-stepper > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.session-booking-stepper b {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid rgba(255, 241, 213, 0.35);
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+.session-booking-stepper > .is-current,
+.session-booking-stepper > .is-complete {
+  color: #fff7e8;
+}
+
+.session-booking-stepper > .is-current b,
+.session-booking-stepper > .is-complete b {
+  border-color: #e9c58f;
+  color: #342b27;
+  background: #e9c58f;
+}
+
+.session-booking-step[hidden],
+.session-booking-success[hidden] {
+  display: none !important;
+}
+
+.session-booking-schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 3vw, 34px);
+}
+
+.session-booking-calendar,
+.session-booking-times {
+  min-width: 0;
+}
+
+.session-booking-section-title {
+  min-height: 43px;
+}
+
+.session-booking-section-title > span {
+  color: rgba(255, 247, 232, 0.63);
+  font-size: 8px;
+}
+
+.session-booking-section-title h3 {
+  margin: 4px 0 0;
+  color: #fff7e8;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.session-booking-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 7px 0 11px;
+}
+
+.session-booking-month h4 {
+  margin: 0;
+  color: #fff7e8;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.session-booking-icon-button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 241, 213, 0.26);
+  border-radius: 50%;
+  color: #fff7e8;
+  background: rgba(255, 241, 213, 0.08);
+  font: 22px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.session-booking-icon-button:hover:not(:disabled) {
+  background: rgba(255, 241, 213, 0.2);
+}
+
+.session-booking-icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.session-booking-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.session-booking-weekday,
+.session-booking-calendar-empty,
+.session-booking-calendar-grid > button {
+  display: grid;
+  min-width: 0;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.session-booking-weekday {
+  color: rgba(255, 247, 232, 0.57);
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.session-booking-calendar-grid > button {
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #fff7e8;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.session-booking-calendar-grid > button:hover:not(:disabled),
+.session-booking-calendar-grid > button.is-selected {
+  border-color: #f6d59e;
+  color: #30251d;
+  background: #f6d59e;
+}
+
+.session-booking-calendar-grid > button:disabled {
+  color: rgba(255, 247, 232, 0.28);
+  cursor: default;
+}
+
+.session-booking-hint {
+  margin: 10px 0 0;
+  color: rgba(255, 247, 232, 0.62);
+  font-family: var(--font-ui);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.session-booking-preferences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.session-booking-preferences label,
+.session-booking-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.session-booking-preferences label > span,
+.session-booking-field > span {
+  color: rgba(255, 247, 232, 0.77);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.session-booking-preferences select,
+.session-booking-field input,
+.session-booking-field select,
+.session-booking-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 241, 213, 0.25);
+  border-radius: 7px;
+  outline: 0;
+  color: #fff7e8;
+  background: rgba(255, 241, 213, 0.1);
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.session-booking-preferences select:focus,
+.session-booking-field input:focus,
+.session-booking-field select:focus,
+.session-booking-field textarea:focus {
+  border-color: #f6d59e;
+  box-shadow: 0 0 0 3px rgba(246, 213, 158, 0.18);
+}
+
+.session-booking-preferences option,
+.session-booking-field option {
+  color: #40291a;
+  background: #fff1d5;
+}
+
+.session-booking-status {
+  min-height: 16px;
+  margin: 8px 0;
+  color: rgba(255, 247, 232, 0.76);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.session-booking-error {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 218, 192, 0.48);
+  border-radius: 8px;
+  color: #fff0e8;
+  background: rgba(112, 42, 33, 0.38);
+}
+
+.session-booking-time-options {
+  display: grid;
+  max-height: 220px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.session-booking-time-option {
+  display: flex;
+  min-width: 0;
+  min-height: 39px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 241, 213, 0.26);
+  border-radius: 7px;
+  color: #fff7e8;
+  background: rgba(255, 241, 213, 0.08);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.session-booking-time-option:hover,
+.session-booking-time-option.is-selected {
+  border-color: #f6d59e;
+  color: #30251d;
+  background: #f6d59e;
+}
+
+.session-booking-time-option small {
+  font-size: 8px;
+  opacity: 0.75;
+}
+
+.session-booking-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 241, 213, 0.2);
+}
+
+.session-booking-action-row > span {
+  color: rgba(255, 247, 232, 0.68);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.session-booking-primary {
+  display: inline-flex;
+  min-height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid #f6d59e;
+  border-radius: 7px;
+  color: #30251d;
+  background: #f6d59e;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.session-booking-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #ffe4b2;
+}
+
+.session-booking-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.session-booking-details {
+  gap: 15px;
+}
+
+.session-booking-back {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  color: #f6d59e;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.session-booking-selected-summary {
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 241, 213, 0.23);
+  border-radius: 8px;
+  color: #fff7e8;
+  background: rgba(255, 241, 213, 0.08);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.session-booking-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.session-booking-field-full {
+  grid-column: 1 / -1;
+}
+
+.session-booking-field input,
+.session-booking-field select,
+.session-booking-field textarea {
+  min-height: 41px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.session-booking-field textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.session-booking-field > span small {
+  color: rgba(255, 247, 232, 0.55);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.session-booking-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: rgba(255, 247, 232, 0.83);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.session-booking-consent input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #f6d59e;
+}
+
+.session-booking-success {
+  display: grid;
+  min-height: 350px;
+  align-content: center;
+  justify-items: center;
+  gap: 13px;
+  text-align: center;
+}
+
+.session-booking-success-mark {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid #f6d59e;
+  border-radius: 50%;
+  color: #30251d;
+  background: #f6d59e;
+  font: 24px var(--font-ui);
+}
+
+.session-booking-success h3 {
+  margin: 0;
+  color: #fff7e8;
+  font: 500 32px/1.1 var(--font-heading);
+}
+
+.session-booking-success p {
+  max-width: 380px;
+  margin: 0 0 8px;
+  color: rgba(255, 247, 232, 0.78);
+  font: 13px/1.65 var(--font-body);
+}
+
+.session-booking-landscape-caption {
+  position: absolute;
+  right: clamp(22px, 3vw, 44px);
+  bottom: 20px;
+  color: rgba(255, 247, 232, 0.8);
+  font: 700 9px var(--font-ui);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 10px rgba(24, 21, 22, 0.5);
+}
+
+.session-booking-dialog button:focus-visible,
+.session-booking-dialog input:focus-visible,
+.session-booking-dialog select:focus-visible,
+.session-booking-dialog textarea:focus-visible {
+  outline: 2px solid #ffe4b2;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1180px) {
+  .session-booking-clock {
+    top: 17px;
+    right: 24px;
+  }
+
+  .session-booking-clock-time strong {
+    font-size: 48px;
+  }
+
+  .session-booking-clock-zone,
+  .session-booking-scene-label {
+    display: none;
+  }
+
+  .session-booking-panel {
+    top: 80px;
+    left: 24px;
+    width: calc(100% - 48px);
+    max-width: 980px;
+    max-height: calc(100% - 104px);
+    margin: 0 auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .session-booking-schedule {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+  }
+
+  .session-booking-calendar {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .session-booking-times {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .session-booking-time-options {
+    max-height: 160px;
+  }
+}
+
+@media (max-width: 600px) {
+  .session-booking-scene {
+    min-height: 100%;
+    overflow-y: auto;
+  }
+
+  .session-booking-clock {
+    top: 12px;
+    right: 18px;
+  }
+
+  .session-booking-clock-date {
+    font-size: 10px;
+  }
+
+  .session-booking-clock-time strong {
+    font-size: 30px;
+  }
+
+  .session-booking-clock-time small {
+    font-size: 12px;
+  }
+
+  .session-booking-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: calc(100% - 20px);
+    max-width: none;
+    max-height: none;
+    min-height: calc(100dvh - 74px);
+    margin: 68px 10px 10px;
+    padding: 20px 17px;
+    border-radius: 17px;
+    transform: none;
+  }
+
+  .session-booking-header {
+    padding-bottom: 14px;
+  }
+
+  .session-booking-header h2 {
+    font-size: 31px;
+  }
+
+  .session-booking-header p {
+    max-width: 270px;
+    font-size: 11px;
+  }
+
+  .session-booking-stepper {
+    margin: 13px 0 16px;
+  }
+
+  .session-booking-section-title h3 {
+    font-size: 20px;
+  }
+
+  .session-booking-calendar-grid {
+    gap: 3px;
+  }
+
+  .session-booking-calendar-grid > button {
+    font-size: 10px;
+  }
+
+  .session-booking-preferences {
+    gap: 6px;
+  }
+
+  .session-booking-preferences label > span {
+    font-size: 9px;
+  }
+
+  .session-booking-preferences select {
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  .session-booking-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .session-booking-field-full {
+    grid-column: auto;
+  }
+
+  .session-booking-action-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .session-booking-submit-row {
+    align-items: stretch;
+  }
+
+  .session-booking-submit-row .session-booking-primary {
+    width: 100%;
+  }
+
+  .session-booking-landscape-caption {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-booking-dialog,
+  .session-booking-dialog::backdrop,
+  .session-booking-dialog .session-booking-panel,
+  .session-booking-scene,
+  .session-booking-scene::before,
+  .session-booking-stars,
+  .session-booking-orb,
+  .session-booking-ridge,
+  .session-booking-water {
+    transition: none;
+  }
+}

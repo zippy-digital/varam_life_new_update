@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7E6C2">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=1">
+  <meta name="description" content="Varam Life Reset — a compassionate space to pause, understand yourself and begin again.">
+  <title>Varam Life Reset | Mental Health Counselling</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=home-motion-1">
+  <script defer src="assets/js/site.js?v=booking-modal-4"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/service.js"></script>
+  <script defer src="assets/js/reviews.js"></script>
+  <script defer src="assets/js/insight-components.js"></script>
+  <script defer src="assets/js/home.js?v=1"></script>
+  <script defer src="assets/js/home-insights.js"></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main class="home-page">
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <span class="eyebrow">A COMPASSIONATE SPACE · VARAM LIFE RESET</span>
+        <h1>Sometimes,<br>Life Needs a <em>Reset.</em></h1>
+        <p class="home-hero-lead">I welcome you to this compassionate space, let us work together to navigate the deeper layers of your inner world at your pace that promotes healing.</p>
+        <div class="home-hero-actions"><a class="button button-dark" href="contact.html">Begin Your Journey ↗</a>
+       </div>
+      </div>
+      <div class="home-hero-visual"><img class="home-hero-image" src="images/home-hero-background.png" alt="Silhouette meditating against layered mountain ridges at sunset"></div>
+    </section>
+    <section class="home-therapist-desk">
+      <div class="home-therapist-desk-heading"><span aria-hidden="true"></span><h2>From the therapist’s desk</h2><span aria-hidden="true"></span></div>
+      <div class="home-therapist-desk-inner">
+        <figure class="home-therapist-portrait"><img src="images/home-therapist-portrait.png" alt="Rashikkha, psychotherapist"></figure>
+        <div class="home-therapist-desk-copy">
+          <p>Have you ever wondered why am I where I am? Why am I not okay? I just want to affirm that it is okay to not be okay. Whatever the circumstance that has driven you here, you have a way out. Mind and body don't exist in isolation and the human experience is a culmination of the two. I can work with you to explore and understand how your mind and body influence each other, helping you navigate toward healing and clarity.</p>
+          <p>I am an integrative psychotherapist with my approach centred on attachment styles, relational work, early childhood experiences and the mind-body experience. Currently I offer services online where you are ensconced in the comfort of your own living space. I offer therapy in English and Tamil.</p>
+        </div>
+      </div>
+    </section>
+    <section class="home-journey-invitation" aria-labelledby="home-journey-title">
+      <div class="home-journey-invitation-inner">
+        <figure class="home-journey-image">
+          <img src="images/home-journey-illustration.png" alt="Illustration of a woman reading with visual cues for reflection, healing and growth" loading="lazy" decoding="async">
+        </figure>
+        <div class="home-journey-copy">
+          <span class="eyebrow">A GENTLE PLACE TO BEGIN</span>
+          <h2 id="home-journey-title">Therapy is the deepest form of self-care you could offer yourself.</h2>
+          <p>This could be the beginning to a new life and a new you.</p>
+          <div class="home-journey-actions">
+            <a class="button button-dark" href="about.html">To know more about our Journey</a>
+            <a class="button button-outline" href="therapist.html">To know more about me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="home-services-section" id="services" aria-labelledby="home-services-title">
+      <div class="home-services-header">
+        <div class="home-services-heading">
+          <span class="eyebrow">CORE CLINICAL SERVICES</span>
+          <h2 id="home-services-title">Comprehensive Support for Your <em>Mental Wellbeing</em></h2>
+        </div>
+        <div class="home-services-intro">
+          <p>A range of evidence-informed therapies and support options, tailored to your unique needs and goals.</p>
+          <a class="home-services-booking button button-dark" href="contact.html?tab=booking">Book Your Session Now <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="home-services-grid" id="home-services-grid"></div>
+      <a class="home-services-all" href="services.html">View all services <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="home-insights" aria-labelledby="home-insights-title">
+      <header class="home-insights-header">
+        <span class="eyebrow">INSIGHTS &amp; REFLECTIONS</span>
+        <h2 id="home-insights-title">Thoughtful ideas for your inner journey.</h2>
+      </header>
+      <p class="home-insights-status" id="home-insights-status" role="status" aria-live="polite">Loading insights…</p>
+      <div class="home-insights-grid" id="home-insights-grid" aria-live="polite"></div>
+      <div class="home-insights-actions">
+        <a class="button button-outline" href="insights.html">View all insights <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="home-reviews" aria-labelledby="home-reviews-title">
+      <div class="home-reviews-header">
+        <h2 id="home-reviews-title">Afterwords</h2>
+        <button class="button button-dark" type="button" id="open-review-form">Write a review</button>
+      </div>
+      <div class="home-reviews-showcase">
+        <aside class="home-reviews-summary" aria-label="Overall review rating">
+          <strong class="home-reviews-average" id="reviews-average">—</strong>
+          <span class="home-reviews-average-stars" id="reviews-average-stars" role="img" aria-label="No reviews yet">☆☆☆☆☆</span>
+          <span class="home-reviews-count"><span id="reviews-count">0</span> <span id="reviews-count-label">reviews</span></span>
+        </aside>
+        <div class="home-reviews-list" id="public-reviews" role="region" aria-label="Client reviews" aria-live="polite" tabindex="0">
+          <p class="home-reviews-loading">Loading reviews…</p>
+          <div class="home-reviews-sentinel" id="reviews-sentinel" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="home-reviews-pagination">
+        <span class="home-reviews-status" id="reviews-status" role="status" hidden></span>
+        <button class="button button-outline" id="load-more-reviews" type="button" hidden>Load more reviews</button>
+      </div>
+    </section>
+    <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-dialog-title">
+      <form class="review-form" id="review-form">
+        <button class="review-dialog-close" type="button" id="close-review-form" aria-label="Close review form">×</button>
+        <span class="eyebrow">SHARE YOUR EXPERIENCE</span>
+        <h2 id="review-dialog-title">Write a review</h2>
+        <p class="review-form-intro">Reviews are checked by the practice before they appear publicly.</p>
+        <label class="review-field">Your name
+          <input name="name" type="text" maxlength="80" autocomplete="name" required>
+        </label>
+        <label class="review-field">Service you received
+          <select name="service" required>
+            <option value="">Choose a service</option>
+            <option>Initial Consultation / Assessment Session</option>
+            <option>Short-Term, Solution-Focused Counselling</option>
+            <option>Open-Ended / Long-Term Integrative Psychotherapy</option>
+            <option>Single-Session Therapy (SST) / One-Off Consultations</option>
+            <option>Psychoeducational &amp; Skills Workshops</option>
+            <option>Themed Support Groups</option>
+            <option>Experiential &amp; Interpersonal Process Groups</option>
+          </select>
+        </label>
+        <fieldset class="review-rating">
+          <legend>Your rating</legend>
+          <div class="review-rating-options">
+            <label><input type="radio" name="rating" value="1" required><span aria-hidden="true">★</span><span class="review-rating-label">1 star</span></label>
+            <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><span class="review-rating-label">2 stars</span></label>
+            <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><span class="review-rating-label">3 stars</span></label>
+            <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><span class="review-rating-label">4 stars</span></label>
+            <label><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><span class="review-rating-label">5 stars</span></label>
+          </div>
+        </fieldset>
+        <label class="review-field">Your review
+          <textarea name="description" rows="5" maxlength="2000" required></textarea>
+        </label>
+        <p class="review-form-intro">Please don’t include personal or sensitive information in your review.</p>
+        <label class="review-consent">
+          <input name="consent" type="checkbox" required>
+          <span>I agree that Varam Life Reset may publish my review and name after approval.</span>
+        </label>
+        <p class="review-form-status" id="review-form-status" role="status" hidden></p>
+        <button class="button button-dark review-submit" type="submit">Submit review</button>
+      </form>
+    </dialog>
+    <section class="about-promise home-promise"><div class="about-promise-inner"><span class="eyebrow">WHENEVER YOU FEEL READY</span><h2>Your journey towards a fresh start begins here.</h2><p>Taking the first step can feel difficult. Whenever you feel ready, we are here to listen.</p><div class="about-promise-actions"><a class="button button-dark" href="contact.html?tab=booking">Book a Counselling Session ↗</a><a class="about-secondary-link" href="services.html">Explore our services ↗</a></div></div></section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

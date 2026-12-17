@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F7E6C2"><link rel="icon" type="image/x-icon" href="favicon.ico?v=1"><title>Contact | Varam Life Reset</title><link rel="stylesheet" href="assets/css/site.css?v=booking-modal-2"><script defer src="assets/js/site.js?v=booking-modal-4"></script><script defer src="assets/js/api.js"></script><script defer src="assets/js/contact.js"></script></head>
+<body>
+  <div data-site-header></div>
+  <main class="contact-page section">
+    <div class="contact-backdrop-sun" aria-hidden="true"></div>
+    <div class="contact-layout">
+      <section class="contact-editorial"><span class="eyebrow">A QUIET PLACE TO REACH OUT</span><h1>Begin a gentle conversation.</h1><p class="contact-lead">Whether you have a question, are wondering if counselling feels right for you, or simply need a place to start — your words are welcome here without pressure or judgement.</p>
+        <div class="contact-topics"><span class="contact-topics-label">WHAT BRINGS YOU HERE TODAY? (OPTIONAL)</span><div class="contact-topic-pills"><button class="contact-pill" type="button" data-topic="General Enquiry">General Enquiry</button><button class="contact-pill" type="button" data-topic="Initial Consultation">Initial Consultation</button><button class="contact-pill" type="button" data-topic="Counselling and Psychotherapy">Counselling and Psychotherapy</button><button class="contact-pill" type="button" data-topic="Workshops and Groups">Workshops and Groups</button><button class="contact-pill" type="button" data-topic="Session Availability">Session Availability</button><button class="contact-pill" type="button" data-topic="Collaboration">Collaboration</button></div></div>
+        <div class="contact-sanctuary-card"><div class="contact-detail-row"><div class="contact-detail-icon">✉</div><div><span class="contact-detail-label">DIRECT EMAIL</span><a href="mailto:hello@varamlifereset.com" class="contact-detail-value">hello@varamlifereset.com</a></div></div><div class="contact-detail-row"><div class="contact-detail-icon">◷</div><div><span class="contact-detail-label">RESPONSE TIME</span><p class="contact-detail-value">Thoughtfully answered within 24–48 hours</p></div></div><div class="contact-detail-row"><div class="contact-detail-icon">◇</div><div><span class="contact-detail-label">CONFIDENTIALITY</span><p class="contact-detail-value">Every message is read privately by the Varam care team</p></div></div><div class="contact-book-nudge"><span>Want to explore how we work first?</span><a href="approach.html" class="text-link">Read my approach ↗</a></div></div>
+      </section>
+      <section class="contact-letter-wrap" aria-label="Contact and booking forms">
+        <div class="contact-form-mode-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" class="is-active" data-mode="enquiry">Send an enquiry</button><button type="button" role="tab" aria-selected="false" data-mode="booking">Book a session</button></div>
+        <div class="contact-letter-card"><div class="contact-letter-header"><div class="contact-letter-brand">✿ <span>VARAM · ENQUIRY NOTE</span></div><div class="contact-postmark"><span data-today></span></div></div>
+          <form id="enquiry-form" class="contact-letter-form">
+            <div class="contact-field-grid">
+              <label class="contact-field"><span class="contact-field-label">Your name *</span><input name="name" required maxlength="120" placeholder="How should we address you?"></label>
+              <label class="contact-field"><span class="contact-field-label">Email address *</span><input name="email" type="email" required placeholder="you@example.com"></label>
+              <label class="contact-field"><span class="contact-field-label">Phone number</span><input name="phone" type="tel" placeholder="+91 98765 43210"></label>
+              <label class="contact-field"><span class="contact-field-label">Subject</span><input name="subject" id="enquiry-subject" placeholder="What is on your mind?"></label>
+              <label class="contact-field contact-field-full"><span class="contact-field-label">Your message *</span><textarea name="message" rows="5" required maxlength="4000" placeholder="Share as much or as little as feels comfortable right now..."></textarea></label>
+            </div>
+            <div class="contact-reply-pref"><span class="contact-field-label">How would you prefer we reply?</span><div class="contact-reply-toggle"><label><input type="radio" name="replyPreference" value="Email" checked> Email</label><label><input type="radio" name="replyPreference" value="Phone"> Phone</label><label><input type="radio" name="replyPreference" value="Either"> Either</label></div></div>
+            <label class="contact-consent"><input type="checkbox" name="consent" required><span class="contact-consent-text">I agree to be contacted by Varam Life Reset regarding this enquiry.</span></label>
+            <p class="contact-error-banner" id="enquiry-status" role="status" hidden></p>
+            <div class="contact-submit-row"><button type="submit" class="button button-dark contact-submit-btn">Send enquiry ↗</button><span class="contact-submit-hint">No spam, ever. Just a human reply.</span></div>
+          </form>
+          <form id="booking-form" class="contact-letter-form" hidden>
+            <p class="contact-lead">Choose a date and time, then share a few details to send your session request.</p>
+            <div class="contact-field-grid">
+              <label class="contact-field"><span class="contact-field-label">Service *</span><select name="service" required><option value="Initial Consultation / Assessment Session" data-service-id="initial-consultation-assessment">Initial Consultation / Assessment Session</option><option value="Short-Term, Solution-Focused Counselling (e.g., 6–12 sessions)" data-service-id="short-term-solution-focused-counselling">Short-Term, Solution-Focused Counselling (e.g., 6–12 sessions)</option><option value="Open-Ended / Long-Term Integrative Psychotherapy" data-service-id="open-ended-integrative-psychotherapy">Open-Ended / Long-Term Integrative Psychotherapy</option><option value="Single-Session Therapy (SST) / One-Off Consultations" data-service-id="single-session-therapy">Single-Session Therapy (SST) / One-Off Consultations</option><option value="Psychoeducational &amp; Skills Workshops" data-service-id="psychoeducational-skills-workshops">Psychoeducational &amp; Skills Workshops</option><option value="Themed Support Groups" data-service-id="themed-support-groups">Themed Support Groups</option><option value="Experiential &amp; Interpersonal Process Groups" data-service-id="experiential-interpersonal-process-groups">Experiential &amp; Interpersonal Process Groups</option></select></label>
+              <label class="contact-field"><span class="contact-field-label">Session length *</span><select name="durationMinutes" id="booking-duration" required><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
+              <label class="contact-field"><span class="contact-field-label">Date *</span><input name="date" id="booking-date" type="date" required></label>
+              <label class="contact-field"><span class="contact-field-label">Available time *</span><select name="time" id="booking-time" required><option value="">Select a date first</option></select></label>
+              <label class="contact-field"><span class="contact-field-label">Your name *</span><input name="name" required maxlength="120"></label>
+              <label class="contact-field"><span class="contact-field-label">Email address *</span><input name="email" type="email" required></label>
+              <label class="contact-field"><span class="contact-field-label">Phone number *</span><input name="phone" type="tel" required></label>
+              <label class="contact-field"><span class="contact-field-label">Session format *</span><select name="mode"><option>Online</option><option>In-person</option></select></label>
+              <label class="contact-field contact-field-full"><span class="contact-field-label">Message</span><textarea name="message" rows="3" maxlength="1000"></textarea></label>
+            </div>
+            <label class="contact-consent"><input type="checkbox" name="consent" required><span class="contact-consent-text">I agree to be contacted about this session request.</span></label>
+            <p class="contact-error-banner" id="booking-status" role="status" hidden></p>
+            <div class="contact-submit-row"><button type="submit" class="button button-dark contact-submit-btn">Send booking request ↗</button></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

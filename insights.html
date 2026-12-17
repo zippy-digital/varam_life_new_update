@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7E6C2">
+  <meta name="description" content="Thoughtful perspectives on mental wellbeing, relationships, and the work of beginning again.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=1">
+  <title>Insights | Varam Life Reset</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=booking-modal-2">
+  <script defer src="assets/js/site.js?v=booking-modal-4"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/insight-components.js"></script>
+  <script defer src="assets/js/insights.js"></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main class="insights-page">
+    <section class="insights-hero">
+      <div class="insights-hero-copy">
+        <span class="eyebrow">VARAM LIFE RESET · JOURNAL</span>
+        <h1>Insights for your <em>inner journey.</em></h1>
+        <p>Gentle, thoughtful perspectives on mental wellbeing, relationships, and the small steps that help us begin again.</p>
+        <a class="button button-dark" href="#insights-library">Explore the journal <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="insights-hero-art" aria-hidden="true">
+        <img src="images/insights/inner-journey-illustration.png" alt="" width="1152" height="768" decoding="async" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="insights-library" id="insights-library" aria-labelledby="insights-library-title">
+      <div class="insights-library-heading">
+        <div>
+          <span class="eyebrow">A SPACE TO PAUSE</span>
+          <h2 id="insights-library-title">Stories, thoughts &amp; practices</h2>
+        </div>
+        <p>Read at your own pace. Take what feels useful and leave the rest.</p>
+      </div>
+      <div class="insights-toolbar">
+        <label class="insights-search">
+          <span class="visually-hidden">Search insights</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="insights-search" type="search" placeholder="Search the journal…" autocomplete="off">
+        </label>
+        <div class="insights-categories" id="insights-categories" role="group" aria-label="Filter by topic"></div>
+      </div>
+      <p class="insights-status" id="insights-status" role="status" aria-live="polite">Loading insights…</p>
+      <article class="insights-featured" id="insights-featured" hidden></article>
+      <div class="insights-grid" id="insights-list" aria-live="polite"></div>
+      <button class="button button-outline insights-load-more" id="insights-load-more" type="button" hidden>Load more insights</button>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

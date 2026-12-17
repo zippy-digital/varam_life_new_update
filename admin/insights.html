@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7E6C2">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=1">
+  <title>Manage Insights | Varam Life Reset</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script defer src="../assets/js/site.js?v=insights-1"></script>
+  <script defer src="../assets/js/api.js"></script>
+  <script defer src="../assets/js/admin-insights.js"></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main class="admin-page section admin-insights-page">
+    <div class="admin-insights-header">
+      <div>
+        <a href="dashboard.html" class="text-link">← Back to Dashboard</a>
+        <span class="eyebrow">VARAM LIFE RESET · EDITORIAL</span>
+        <h1>Manage insights</h1>
+        <p>Write, preview, schedule, and publish articles for your website.</p>
+      </div>
+      <div class="admin-insights-header-actions">
+        <a class="button button-outline" href="../insights.html">View Insights</a>
+        <button class="button button-dark" id="new-insight" type="button">＋ New article</button>
+      </div>
+    </div>
+    <p class="notice admin-insights-status" id="admin-insights-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="admin-panel admin-insights-editor-panel" id="insight-editor-panel" hidden aria-labelledby="insight-editor-title">
+      <div class="admin-insights-editor-heading">
+        <div><span class="eyebrow">ARTICLE WORKSPACE</span><h2 id="insight-editor-title">Create an insight</h2></div>
+        <button class="button button-outline" id="close-insight-editor" type="button">Close editor</button>
+      </div>
+      <form class="admin-insights-form" id="insight-form">
+        <div class="admin-insights-main-fields">
+          <label class="admin-insight-field">
+            <span>Article title <small>Required</small></span>
+            <input id="insight-title-input" name="title" type="text" maxlength="180" required placeholder="A thoughtful title for your article">
+          </label>
+          <div class="admin-insight-field">
+            <label for="insight-slug-input">URL slug <small>Required</small></label>
+            <div class="admin-insight-slug"><span>insight.html?slug=</span><input id="insight-slug-input" name="slug" type="text" maxlength="180" required></div>
+            <small class="admin-insight-hint">Keep it short, clear, and easy to share.</small>
+          </div>
+          <label class="admin-insight-field">
+            <span>Short introduction <small id="insight-excerpt-count">0 / 400</small></span>
+            <textarea id="insight-excerpt-input" name="excerpt" maxlength="400" rows="3" required placeholder="A short summary shown on the Insights page and in search results."></textarea>
+          </label>
+          <div class="admin-insight-field">
+            <span>Article content <small>Required</small></span>
+            <div class="insight-editor-toolbar" role="toolbar" aria-label="Article formatting">
+              <button type="button" data-command="formatBlock" data-value="h2" aria-label="Heading">H2</button>
+              <button type="button" data-command="formatBlock" data-value="h3" aria-label="Subheading">H3</button>
+              <span aria-hidden="true"></span>
+              <button type="button" data-command="bold" aria-label="Bold"><strong>B</strong></button>
+              <button type="button" data-command="italic" aria-label="Italic"><em>I</em></button>
+              <button type="button" data-command="underline" aria-label="Underline"><u>U</u></button>
+              <span aria-hidden="true"></span>
+              <button type="button" data-command="insertUnorderedList" aria-label="Bulleted list">• List</button>
+              <button type="button" data-command="insertOrderedList" aria-label="Numbered list">1. List</button>
+              <button type="button" data-command="formatBlock" data-value="blockquote" aria-label="Quote">❝</button>
+              <span aria-hidden="true"></span>
+              <button type="button" id="insight-insert-link" aria-label="Insert link">↗ Link</button>
+              <button type="button" id="insight-insert-image" aria-label="Insert image">▧ Image</button>
+              <button type="button" data-command="removeFormat" aria-label="Remove formatting">Tx</button>
+            </div>
+            <div class="admin-insight-writing-layout">
+              <div id="insight-content-input" class="admin-insight-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article content" data-placeholder="Start writing your article…"></div>
+              <div class="admin-insight-preview-wrap">
+                <span class="admin-insight-preview-label">LIVE PREVIEW</span>
+                <iframe id="insight-live-preview" title="Article content preview" sandbox=""></iframe>
+              </div>
+            </div>
+            <small class="admin-insight-hint">Use the toolbar to format your writing. Pasted text is kept as plain text; unsafe HTML is removed when you save.</small>
+          </div>
+        </div>
+
+        <aside class="admin-insights-side-fields">
+          <section class="admin-insight-settings-card">
+            <h3>Publish settings</h3>
+            <label class="admin-insight-field">
+              <span>Topic / category <small>Required</small></span>
+              <input id="insight-category-input" name="category" type="text" maxlength="60" list="insight-category-suggestions" required placeholder="e.g. Mental wellbeing">
+              <datalist id="insight-category-suggestions">
+                <option value="Mental wellbeing"></option>
+                <option value="Relationships"></option>
+                <option value="Self-compassion"></option>
+                <option value="Therapy"></option>
+                <option value="Life transitions"></option>
+              </datalist>
+            </label>
+            <label class="admin-insight-field">
+              <span>Tags <small>Separate with commas</small></span>
+              <input id="insight-tags-input" name="tags" type="text" maxlength="320" placeholder="boundaries, self-care">
+            </label>
+            <label class="admin-insight-field">
+              <span>Author name</span>
+              <input id="insight-author-input" name="author" type="text" maxlength="100" value="Varam Life Reset">
+            </label>
+            <label class="admin-insight-field">
+              <span>Cover image URL</span>
+              <input id="insight-cover-url-input" name="coverImageUrl" type="text" inputmode="url" maxlength="2048" placeholder="/images/your-image.jpg">
+            </label>
+            <label class="admin-insight-field">
+              <span>Cover image description <small>Required when image is used</small></span>
+              <input id="insight-cover-alt-input" name="coverImageAlt" type="text" maxlength="180" placeholder="Describe the image for accessibility">
+            </label>
+            <label class="admin-insight-field">
+              <span>Article status</span>
+              <select id="insight-status-input" name="status">
+                <option value="draft">Save as draft</option>
+                <option value="published">Publish / schedule</option>
+              </select>
+            </label>
+            <label class="admin-insight-field">
+              <span>Publish date and time <small>Optional</small></span>
+              <input id="insight-publish-at-input" name="publishAt" type="datetime-local">
+              <small class="admin-insight-hint" id="insight-schedule-hint">Leave blank to publish immediately. A future time schedules it automatically.</small>
+            </label>
+            <label class="admin-insight-featured"><input id="insight-featured-input" name="featured" type="checkbox"><span>Feature this article at the top of Insights</span></label>
+          </section>
+
+          <details class="admin-insight-settings-card admin-insight-seo">
+            <summary>Search preview &amp; SEO</summary>
+            <p class="admin-insight-hint">Optional search title and description. Leave blank to use your article title and introduction.</p>
+            <label class="admin-insight-field">
+              <span>SEO title <small>Up to 180 characters</small></span>
+              <input id="insight-seo-title-input" name="seoTitle" type="text" maxlength="180" placeholder="Article title">
+            </label>
+            <label class="admin-insight-field">
+              <span>SEO description <small>Up to 320 characters</small></span>
+              <textarea id="insight-seo-description-input" name="seoDescription" maxlength="320" rows="3" placeholder="Short description for search engines"></textarea>
+            </label>
+          </details>
+
+          <div class="admin-insight-save-actions">
+            <button class="button button-dark" id="save-insight" type="submit">Save article</button>
+            <a class="button button-outline" id="preview-saved-insight" href="#" target="_blank" rel="noopener" hidden>Open published article ↗</a>
+            <button class="delete-button" id="delete-current-insight" type="button" hidden>Delete article</button>
+          </div>
+        </aside>
+      </form>
+    </section>
+
+    <section class="admin-panel admin-insights-list-panel" aria-labelledby="admin-insights-list-title">
+      <div class="admin-insights-list-heading">
+        <div><h2 id="admin-insights-list-title">Your articles</h2><p>Draft privately or publish when your article is ready.</p></div>
+        <div class="admin-insights-filters">
+          <label class="visually-hidden" for="admin-insight-search">Search articles</label>
+          <input id="admin-insight-search" type="search" placeholder="Search articles…">
+          <label class="visually-hidden" for="admin-insight-status-filter">Filter article status</label>
+          <select id="admin-insight-status-filter">
+            <option value="all">All articles</option>
+            <option value="draft">Drafts</option>
+            <option value="published">Published / scheduled</option>
+          </select>
+        </div>
+      </div>
+      <div class="admin-insight-list" id="admin-insight-list"><p class="admin-empty-text">Loading articles…</p></div>
+      <button class="button button-outline admin-insights-load-more" id="admin-insights-load-more" type="button" hidden>Load more articles</button>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>
