@@ -269,6 +269,64 @@
   border-radius: 8px;
 }
 
+.admin-password-dialog {
+  width: min(100% - 32px, 480px);
+  max-width: 480px;
+  padding: 28px;
+  border: 1px solid var(--varam-soft-border);
+  border-radius: 16px;
+  background: var(--varam-light-cream);
+  color: var(--varam-deep-brown);
+  box-shadow: 0 24px 80px #2e1d1840;
+}
+
+.admin-password-dialog::backdrop {
+  background: #20150f99;
+  backdrop-filter: blur(3px);
+}
+
+.admin-password-dialog form {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-password-dialog h2 {
+  margin: 0;
+  color: var(--varam-chocolate);
+  font: 600 26px/1.2 var(--font-heading);
+}
+
+.admin-password-dialog p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.admin-password-dialog label {
+  display: grid;
+  gap: 6px;
+  color: var(--varam-chocolate);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-password-dialog input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--varam-soft-border);
+  border-radius: 8px;
+  background: #fffdf9;
+}
+
+.admin-password-close {
+  justify-self: end;
+}
+
+.admin-password-status {
+  max-width: none;
+  margin: 0;
+}
+
 .admin-metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

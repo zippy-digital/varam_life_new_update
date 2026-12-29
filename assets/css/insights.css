@@ -738,6 +738,14 @@
   line-height: 1.5;
 }
 
+.admin-insight-word-count {
+  justify-self: end;
+  color: var(--varam-deep-brown);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .insight-editor-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -765,6 +773,11 @@
 
 .insight-editor-toolbar button:hover {
   background: #fffaf0;
+}
+
+.insight-editor-toolbar button:focus-visible {
+  outline: 2px solid var(--varam-terracotta);
+  outline-offset: 1px;
 }
 
 .insight-editor-toolbar > span {

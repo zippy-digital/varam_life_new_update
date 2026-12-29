@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F7E6C2"><link rel="icon" type="image/x-icon" href="favicon.ico?v=1"><title>Contact | Varam Life Reset</title><link rel="stylesheet" href="assets/css/site.css?v=booking-modal-2"><script defer src="assets/js/site.js?v=booking-modal-4"></script><script defer src="assets/js/api.js"></script><script defer src="assets/js/contact.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F7E6C2"><link rel="icon" type="image/x-icon" href="favicon.ico?v=1"><title>Contact | Varam Life Reset</title><link rel="stylesheet" href="assets/css/site.css?v=site-font-scale-1"><script defer src="assets/js/site.js?v=sticky-navbar-1"></script><script defer src="assets/js/api.js"></script><script defer src="assets/js/contact.js"></script></head>
 <body>
   <div data-site-header></div>
   <main class="contact-page section">
@@ -17,7 +17,7 @@
             <div class="contact-field-grid">
               <label class="contact-field"><span class="contact-field-label">Your name *</span><input name="name" required maxlength="120" placeholder="How should we address you?"></label>
               <label class="contact-field"><span class="contact-field-label">Email address *</span><input name="email" type="email" required placeholder="you@example.com"></label>
-              <label class="contact-field"><span class="contact-field-label">Phone number</span><input name="phone" type="tel" placeholder="+91 98765 43210"></label>
+              <label class="contact-field"><span class="contact-field-label">Phone number</span><input name="phone" type="tel" placeholder="+44 77969 48495"></label>
               <label class="contact-field"><span class="contact-field-label">Subject</span><input name="subject" id="enquiry-subject" placeholder="What is on your mind?"></label>
               <label class="contact-field contact-field-full"><span class="contact-field-label">Your message *</span><textarea name="message" rows="5" required maxlength="4000" placeholder="Share as much or as little as feels comfortable right now..."></textarea></label>
             </div>
@@ -38,6 +38,8 @@
               <label class="contact-field"><span class="contact-field-label">Phone number *</span><input name="phone" type="tel" required></label>
               <label class="contact-field"><span class="contact-field-label">Session format *</span><select name="mode"><option>Online</option><option>In-person</option></select></label>
               <label class="contact-field contact-field-full"><span class="contact-field-label">Message</span><textarea name="message" rows="3" maxlength="1000"></textarea></label>
+              <div class="contact-field contact-field-full booking-payment-note"><span class="contact-field-label">Payment and verification</span><p id="booking-payment-instructions">Please pay by UK bank transfer using the payment details provided by the practice, then upload your payment confirmation.</p></div>
+              <label class="contact-field contact-field-full"><span class="contact-field-label">Payment screenshot *</span><input id="booking-payment-screenshot" name="paymentScreenshotFile" type="file" accept="image/png,image/jpeg,image/webp" required><small>PNG, JPG or WebP, up to 3 MB. Your booking is confirmed after the practice verifies payment.</small></label>
             </div>
             <label class="contact-consent"><input type="checkbox" name="consent" required><span class="contact-consent-text">I agree to be contacted about this session request.</span></label>
             <p class="contact-error-banner" id="booking-status" role="status" hidden></p>

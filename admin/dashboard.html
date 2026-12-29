@@ -1,16 +1,28 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F7E6C2"><link rel="icon" type="image/x-icon" href="../favicon.ico?v=1"><title>Practice Dashboard | Varam Life Reset</title><link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/js/site.js?v=insights-1"></script><script defer src="../assets/js/api.js"></script><script defer src="../assets/js/admin-dashboard.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F7E6C2"><link rel="icon" type="image/x-icon" href="../favicon.ico?v=1"><title>Practice Dashboard | Varam Life Reset</title><link rel="stylesheet" href="../assets/css/site.css?v=site-font-scale-1"><script defer src="../assets/js/site.js?v=sticky-navbar-1"></script><script defer src="../assets/js/api.js"></script><script defer src="../assets/js/admin-dashboard.js?v=password-controls-1"></script></head>
 <body>
   <div data-site-header></div>
   <main class="admin-page section admin-dash-page">
-    <div class="admin-dash-header"><div><span class="eyebrow">VARAM LIFE RESET · ADMINISTRATOR</span><h1>Practice Dashboard</h1><p class="admin-dash-sub">Signed in as <strong id="account-email">Loading…</strong></p></div><div class="admin-dash-nav"><a class="button button-dark" href="appointments.html">◷ Appointments &amp; Slots</a><a class="button button-outline" href="reviews.html">Manage Reviews</a><a class="button button-outline" href="insights.html">Manage Insights</a><a class="button button-outline" href="availability.html">Booking Availability</a><a class="button button-outline" href="../index.html">Live Site</a><button type="button" class="button button-outline" id="logout">Log out</button></div></div>
+    <div class="admin-dash-header"><div><span class="eyebrow">VARAM LIFE RESET · ADMINISTRATOR</span><h1>Practice Dashboard</h1><p class="admin-dash-sub">Signed in as <strong id="account-email">Loading…</strong></p></div><div class="admin-dash-nav"><a class="button button-dark" href="appointments.html">◷ Appointments &amp; Slots</a><a class="button button-outline" href="reviews.html">Manage Reviews</a><a class="button button-outline" href="insights.html">Manage Insights</a><a class="button button-outline" href="availability.html">Booking Availability</a><a class="button button-outline" href="../index.html">Live Site</a><button type="button" class="button button-outline" id="change-password">Change password</button><button type="button" class="button button-outline" id="logout">Log out</button></div></div>
     <section class="admin-metrics-grid" aria-label="Dashboard summary"><div class="admin-metric-card"><span class="admin-metric-label">NEW ENQUIRIES</span><strong id="new-count">—</strong><small id="all-count">Loading messages</small></div><div class="admin-metric-card"><span class="admin-metric-label">PENDING APPOINTMENTS</span><strong id="pending-count">—</strong><small id="confirmed-count">confirmed upcoming</small></div><div class="admin-metric-card"><span class="admin-metric-label">OPEN TIME SLOTS</span><strong id="slots-count">—</strong><small id="today-count">sessions today</small></div></section>
     <p class="notice admin-dash-notice" id="dashboard-status" role="status" hidden></p>
     <div class="admin-dash-tabs" role="tablist"><button type="button" role="tab" class="admin-dash-tab is-active" data-tab="enquiries">✉ Client Enquiries</button><button type="button" role="tab" class="admin-dash-tab" data-tab="schedule">◷ Upcoming Schedule</button></div>
     <section class="admin-panel admin-enquiries-panel" id="enquiries-panel"><div class="admin-enquiries-toolbar"><div class="appt-search-box"><input type="search" id="enquiry-search" placeholder="Search enquiries by name, email, subject, or message..."></div><div class="appt-status-pills" id="enquiry-filters"><button class="appt-filter-pill is-active" data-filter="All">All</button><button class="appt-filter-pill" data-filter="New">New</button><button class="appt-filter-pill" data-filter="In Progress">In Progress</button><button class="appt-filter-pill" data-filter="Closed">Closed</button></div></div><div class="admin-enquiry-list" id="enquiry-list"><p class="admin-empty-text">Loading enquiries…</p></div></section>
     <section class="admin-panel" id="schedule-panel" hidden><h2>Upcoming schedule</h2><div id="schedule-list"><p class="admin-empty-text">Loading appointments…</p></div></section>
   </main>
+  <dialog class="admin-password-dialog" id="change-password-dialog" aria-labelledby="change-password-title">
+    <form id="change-password-form">
+      <button type="button" class="delete-button admin-password-close" id="close-password-dialog">Close</button>
+      <h2 id="change-password-title">Change admin password</h2>
+      <p>Choose a new password with at least 12 characters.</p>
+      <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+      <label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+      <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+      <p class="notice admin-password-status" id="password-change-status" role="status" hidden></p>
+      <button type="submit" class="button button-dark">Save new password</button>
+    </form>
+  </dialog>
   <div data-site-footer></div>
 </body>
 </html>

@@ -1,8 +1,8 @@
 const serviceInfo = {
   "initial-consultation-assessment": {
     title: "Initial Consultation / Assessment Session",
-    image: "images/service-initial-consultation.png",
-    imageAlt: "Therapist talking with a client during a counselling session",
+    image: "images/service-initial-consultation-new.png",
+    imageAlt: "Therapist welcoming a client from a calm home office",
     summary: "A free 30-minute introductory meeting to explore what brings you to therapy, discuss your goals, and see whether working together feels right.",
     homeSummary: "A dedicated 30-minute free introductory meeting to explore your needs, discuss goals, and establish a safe working agreement.",
     details: [
@@ -16,8 +16,8 @@ const serviceInfo = {
   },
   "short-term-solution-focused-counselling": {
     title: "Short-Term, Solution-Focused Counselling (e.g., 6–12 sessions)",
-    image: "images/service-short-term-counselling.png",
-    imageAlt: "Balanced stones with a sprout and green leaves",
+    image: "images/home-service-short-term-counselling.png",
+    imageAlt: "Client speaking with a therapist during an online counselling session",
     summary: "Structured, goal-oriented support for a specific challenge, combining practical coping tools with reflective listening.",
     homeSummary: "Goal-oriented support for immediate challenges like anxiety, stress or life transitions.",
     details: [
@@ -30,8 +30,8 @@ const serviceInfo = {
   },
   "open-ended-integrative-psychotherapy": {
     title: "Open-Ended / Long-Term Integrative Psychotherapy",
-    image: "images/service-integrative-psychotherapy.png",
-    imageAlt: "Young seedling growing from soil in sunlight",
+    image: "images/home-service-integrative-psychotherapy.png",
+    imageAlt: "Client taking notes during an online therapy session",
     summary: "Ongoing weekly integrative therapy without a fixed end date.",
     homeSummary: "In-depth weekly therapy to explore deeper patterns and foster lasting change.",
     details: [
@@ -44,8 +44,8 @@ const serviceInfo = {
   },
   "single-session-therapy": {
     title: "Single-Session Therapy (SST) / One-Off Consultations",
-    image: "images/service-single-session.png",
-    imageAlt: "A journal beside a warm drink",
+    image: "images/service-single-session-new.png",
+    imageAlt: "Client having a focused online therapy session at home",
     summary: "A focused, standalone consultation for one-off support around a specific concern.",
     homeSummary: "A focused session to gain clarity on a specific dilemma or decision.",
     details: [
@@ -58,8 +58,8 @@ const serviceInfo = {
   },
   "psychoeducational-skills-workshops": {
     title: "Psychoeducational & Skills Workshops",
-    image: "images/service-skills-workshops.png",
-    imageAlt: "Facilitator leading a wellbeing workshop",
+    image: "images/service-skills-workshop-new.png",
+    imageAlt: "Participant practising a grounding exercise in an online workshop",
     summary: "A six-week series of workshops exploring practical skills and themes, delivered in weekly two-hour sessions.",
     homeSummary: "Structured workshops (6 sessions, 2 hours each) on practical tools like stress management, boundaries and self-compassion.",
     details: [
@@ -72,8 +72,8 @@ const serviceInfo = {
   },
   "themed-support-groups": {
     title: "Themed Support Groups",
-    image: "images/service-themed-support-groups.png",
-    imageAlt: "Small group taking part in a supportive conversation",
+    image: "images/service-themed-support-group-new.png",
+    imageAlt: "People sharing a supportive conversation in an online group",
     summary: "Closed, gently facilitated groups for people navigating a shared experience, with start dates announced based on registrations.",
     homeSummary: "Support groups for shared experiences like grief, parenting or addiction recovery.",
     details: [
@@ -87,8 +87,8 @@ const serviceInfo = {
   },
   "experiential-interpersonal-process-groups": {
     title: "Experiential & Interpersonal Process Groups",
-    image: "images/service-interpersonal-process-groups.png",
-    imageAlt: "People seated together in an interpersonal therapy group",
+    image: "images/service-interpersonal-group-new.png",
+    imageAlt: "Therapist facilitating an online support group conversation",
     summary: "A no-fixed-agenda group focused on here-and-now relational patterns and how we relate to others.",
     homeSummary: "A safe space to explore your relational patterns and try new ways of connecting.",
     details: [
@@ -111,7 +111,7 @@ function contactHref(serviceId, service) {
 
 const homeServicesGrid = document.querySelector("#home-services-grid");
 if (homeServicesGrid) {
-  Object.entries(serviceInfo).forEach(([serviceId, service]) => {
+  Object.entries(serviceInfo).slice(0, 3).forEach(([serviceId, service]) => {
     const card = document.createElement("article");
     card.className = "home-service-card";
 
@@ -147,6 +147,13 @@ if (homeServicesGrid) {
     card.append(art, copy);
     homeServicesGrid.append(card);
   });
+
+  const moreCard = document.createElement("a");
+  moreCard.className = "home-service-more-card";
+  moreCard.href = "services.html";
+  moreCard.setAttribute("aria-label", "View all services");
+  moreCard.innerHTML = '<span class="home-service-more-eyebrow">FIND THE SUPPORT YOU NEED</span><strong>View more services</strong><span class="home-service-more-arrow" aria-hidden="true">↗</span><span class="home-service-more-copy">Explore all therapy and support options.</span>';
+  homeServicesGrid.append(moreCard);
 }
 
 const servicesGrid = document.querySelector("#services-grid");

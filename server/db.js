@@ -18,6 +18,7 @@ const defaultSettings = {
   sessionDurations: [30, 60],
   capacityPerSlot: 1,
   blockedRanges: [],
+  freeServiceIds: ["initial-consultation-assessment"],
 };
 
 async function initializeDatabase() {
@@ -112,6 +113,10 @@ async function initializeDatabase() {
       slot_id BIGINT REFERENCES appointment_slots(id) ON DELETE SET NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE appointments ADD COLUMN IF NOT EXISTS payment_screenshot BYTEA;
+    ALTER TABLE appointments ADD COLUMN IF NOT EXISTS payment_screenshot_mime VARCHAR(40) NOT NULL DEFAULT '';
+    ALTER TABLE appointments ADD COLUMN IF NOT EXISTS meeting_link TEXT NOT NULL DEFAULT '';
+    ALTER TABLE appointments ADD COLUMN IF NOT EXISTS confirmation_sent_at TIMESTAMPTZ;
     CREATE INDEX IF NOT EXISTS appointments_date_idx ON appointments(session_date, start_time);
     CREATE TABLE IF NOT EXISTS app_settings (
       setting_key VARCHAR(40) PRIMARY KEY,

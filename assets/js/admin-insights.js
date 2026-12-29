@@ -151,7 +151,7 @@ function updateInsightPreview() {
   adminInsightPreview.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
     body{margin:0;padding:24px;color:#43352d;background:#fffaf0;font:16px/1.8 Georgia,serif}
     h2,h3,h4{line-height:1.3;color:#4f392e}blockquote{margin:20px 0;padding:4px 18px;border-left:3px solid #ad7561;color:#75665d}
-    img{max-width:100%;height:auto}a{color:#8f5847}pre{overflow:auto;padding:12px;background:#eee7dc}
+    img{max-width:100%;height:auto}a{color:#8f5847}hr{border:0;border-top:1px solid #d7c5ad;margin:24px 0}pre{overflow:auto;padding:12px;background:#eee7dc}code{font-family:ui-monospace,monospace}
   </style></head><body><h1>${escapeAdminInsight(title)}</h1>${content}</body></html>`;
 }
 
@@ -171,6 +171,14 @@ function updateInsightScheduleHint() {
 function updateExcerptCount() {
   const excerpt = document.querySelector("#insight-excerpt-input");
   document.querySelector("#insight-excerpt-count").textContent = `${excerpt.value.length} / 400`;
+}
+
+function updateInsightWordCount() {
+  const text = (adminInsightContent.innerText || adminInsightContent.textContent || "").trim();
+  const wordCount = text ? text.split(/\s+/).length : 0;
+  const readMinutes = Math.max(1, Math.ceil(wordCount / 200));
+  document.querySelector("#insight-word-count").textContent =
+    `${wordCount} ${wordCount === 1 ? "word" : "words"} · ${readMinutes} min read`;
 }
 
 function setEditorFields(post = null) {
@@ -200,6 +208,7 @@ function setEditorFields(post = null) {
   slugWasEdited = Boolean(post);
   insightFormIsDirty = false;
   updateExcerptCount();
+  updateInsightWordCount();
   updateInsightScheduleHint();
   updateInsightPreview();
 }
@@ -403,6 +412,7 @@ document.querySelector("#insight-insert-image").addEventListener("click", () => 
 
 adminInsightContent.addEventListener("input", () => {
   insightFormIsDirty = true;
+  updateInsightWordCount();
   updateInsightPreview();
 });
 adminInsightContent.addEventListener("paste", (event) => {
@@ -410,6 +420,7 @@ adminInsightContent.addEventListener("paste", (event) => {
   const text = event.clipboardData.getData("text/plain");
   document.execCommand("insertText", false, text);
   insightFormIsDirty = true;
+  updateInsightWordCount();
   updateInsightPreview();
 });
 adminInsightForm.addEventListener("input", (event) => {

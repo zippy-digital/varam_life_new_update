@@ -58,6 +58,21 @@
   margin: 0 0 32px;
 }
 
+.booking-payment-note {
+  padding: 16px 18px;
+  border-left: 3px solid var(--varam-terracotta);
+  background: var(--varam-cream);
+}
+
+.booking-payment-note p,
+.contact-field small {
+  display: block;
+  margin: 7px 0 0;
+  color: var(--varam-deep-brown);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .contact-topics {
   margin-bottom: 34px;
 }

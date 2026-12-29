@@ -79,7 +79,7 @@ p,
 .dark-section > p,
 .about-page p {
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.75;
 }
@@ -124,18 +124,18 @@ button,
 }
 
 .nav-links {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .button,
 .nav-cta {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -149,12 +149,50 @@ button,
 
 .brand-name {
   font-family: var(--font-heading);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 600;
 }
 
 .brand-identity-copy i {
   font-family: var(--font-ui);
+}
+
+/* Bring compact site wide text up with the larger body type. */
+.site-footer-col a,
+.site-footer-bottom,
+.site-footer-bottom small,
+.site-footer-top-btn,
+.form-card label,
+.form-card input,
+.form-card textarea,
+.form-card select,
+.admin-add input {
+  font-size: 15px;
+}
+
+.site-footer-note {
+  font-size: 18px;
+}
+
+.hero h1,
+.simple-page h1,
+.about-page h1 {
+  font-size: clamp(54px, 6.4vw, 70px);
+}
+
+.intro h2,
+.section h2,
+.dark-section h2,
+.booking-strip h2,
+.quote-section h2,
+.about-page h2 {
+  font-size: clamp(40px, 4.2vw, 52px);
+}
+
+.service-card h3,
+.about-page h3,
+.content-panel h3 {
+  font-size: 30px;
 }
 
 .form-card label,
@@ -204,5 +242,45 @@ button,
   .about-page h3,
   .content-panel h3 {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero h1,
+  .simple-page h1,
+  .about-page h1 {
+    font-size: 58px;
+  }
+
+  .intro h2,
+  .section h2,
+  .dark-section h2,
+  .booking-strip h2,
+  .quote-section h2,
+  .about-page h2 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero h1,
+  .simple-page h1,
+  .about-page h1 {
+    font-size: 50px;
+  }
+
+  .intro h2,
+  .section h2,
+  .dark-section h2,
+  .booking-strip h2,
+  .quote-section h2,
+  .about-page h2 {
+    font-size: 38px;
+  }
+
+  .service-card h3,
+  .about-page h3,
+  .content-panel h3 {
+    font-size: 28px;
   }
 }

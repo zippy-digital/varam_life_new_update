@@ -57,12 +57,34 @@ enquiryForm.addEventListener("submit", async (event) => {
 const dateInput = document.querySelector("#booking-date");
 const durationInput = document.querySelector("#booking-duration");
 const timeInput = document.querySelector("#booking-time");
+const paymentScreenshotInput = document.querySelector("#booking-payment-screenshot");
+let freeServiceIds = ["initial-consultation-assessment"];
+
+function updatePaymentFields() {
+  const selectedOption = bookingForm.elements.service.selectedOptions[0];
+  const free = freeServiceIds.includes(selectedOption?.dataset.serviceId);
+  document.querySelector(".booking-payment-note").hidden = free;
+  paymentScreenshotInput.closest("label").hidden = free;
+  paymentScreenshotInput.required = !free;
+}
+
+function fileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read the payment screenshot. Please choose it again."));
+    reader.readAsDataURL(file);
+  });
+}
 dateInput.min = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 dateInput.value = dateInput.min;
 
 async function loadBookingOptions() {
   try {
     const options = await varamApi("/booking-options");
+    document.querySelector("#booking-payment-instructions").textContent = options.paymentInstructions;
+    freeServiceIds = options.freeServiceIds || [];
+    updatePaymentFields();
     durationInput.replaceChildren(...options.sessionDurations.map((duration) => {
       const option = document.createElement("option");
       option.value = duration;
@@ -101,17 +123,31 @@ async function loadSlots() {
 dateInput.addEventListener("change", loadSlots);
 durationInput.addEventListener("change", loadSlots);
 bookingForm.elements.mode.addEventListener("change", loadSlots);
+bookingForm.elements.service.addEventListener("change", updatePaymentFields);
+updatePaymentFields();
 
 bookingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const status = document.querySelector("#booking-status");
   status.hidden = true;
   const payload = Object.fromEntries(new FormData(bookingForm));
+  const selectedService = bookingForm.elements.service.selectedOptions[0];
+  payload.serviceId = selectedService.dataset.serviceId;
+  const freeBooking = freeServiceIds.includes(payload.serviceId);
   payload.durationMinutes = Number(payload.durationMinutes);
   payload.consent = bookingForm.elements.consent.checked;
   try {
+    if (!freeServiceIds.includes(payload.serviceId)) {
+      const screenshot = paymentScreenshotInput.files[0];
+      if (!screenshot) throw new Error("Upload a payment screenshot before submitting the booking.");
+      if (screenshot.size > 3 * 1024 * 1024) throw new Error("Payment screenshots must be 3 MB or smaller.");
+      payload.paymentScreenshot = await fileAsDataUrl(screenshot);
+    }
+    delete payload.paymentScreenshotFile;
     await varamApi("/bookings", { method: "POST", body: payload });
-    statusMessage(status, "Your booking request has been received. The practice will contact you to confirm.");
+    statusMessage(status, freeBooking
+      ? "Your free booking request has been received. The practice will review it and email your confirmation and meeting link."
+      : "Your booking request and payment screenshot have been received. The practice will verify payment and email your confirmation and meeting link.");
     bookingForm.reset();
     dateInput.value = dateInput.min;
     await loadSlots();

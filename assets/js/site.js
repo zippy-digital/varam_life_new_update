@@ -53,6 +53,24 @@ if (header) {
     serviceToggle.setAttribute("aria-expanded", String(expanded));
   });
 
+  const headerRevealItems = [...header.querySelectorAll(".brand, .mobile-toggle, .nav-links > *")];
+  if (headerRevealItems.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+    headerRevealItems.forEach((item, index) => {
+      item.classList.add("home-reveal");
+      item.style.setProperty("--home-reveal-delay", `${Math.min(index % 8 * 65, 325)}ms`);
+      revealObserver.observe(item);
+    });
+    document.documentElement.classList.add("home-animations-ready");
+  }
+
   if (homePage) {
     const siteHeader = header.querySelector(".site-header");
     const homeHero = homePage.querySelector(".home-hero");
@@ -80,8 +98,17 @@ if (footer) {
         </section>
         <div class="site-footer-grid">
           <div class="site-footer-brand-col"><a href="${root}index.html" class="brand footer-brand" aria-label="Varam home"><img class="site-brand-logo" src="${root}images/varam-logo-light.png?v=2" alt="Varam logo"></a><p class="site-footer-tagline">A compassionate space to pause, understand your inner world, and begin again.</p></div>
-          <div class="site-footer-col"><h3>Explore</h3><ul>${navigation.slice(0, 6).map(([label, path]) => `<li><a href="${root}${path}">${label}</a></li>`).join("")}</ul></div>
+          <div class="site-footer-col"><h3>Explore</h3><ul>${navigation.map(([label, path]) => `<li><a href="${root}${path}">${label}</a></li>`).join("")}</ul></div>
           <div class="site-footer-col"><h3>Get in Touch</h3><ul><li><a href="tel:+447796948495">+44 77969 48495</a></li><li><a href="mailto:hello@varamlifereset.com">hello@varamlifereset.com</a></li><li><a href="${root}contact.html">Request a Session</a></li><li><a href="${root}admin/login.html">Admin Portal</a></li></ul></div>
+          <div class="site-footer-col"><h3>Social Media</h3><ul>
+            <li><a class="site-footer-social-link" href="https://www.linkedin.com/in/dr-rashikkha-ra-iyer-90a96a102?originalSubdomain=uk" target="_blank" rel="noopener noreferrer"><svg class="site-footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="5" y="17.5" fill="currentColor" font-family="Arial, sans-serif" font-size="13" font-weight="700">in</text></svg><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="site-footer-social-link" href="https://www.instagram.com/aaria_ra_iyer/" target="_blank" rel="noopener noreferrer"><svg class="site-footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="6.3" r="1.2" fill="currentColor"/></svg><span>Instagram</span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="site-footer-social-link" href="https://www.facebook.com/varamlifereset/" target="_blank" rel="noopener noreferrer"><svg class="site-footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="9" y="18" fill="currentColor" font-family="Arial, sans-serif" font-size="17" font-weight="700">f</text></svg><span>Facebook</span><span aria-hidden="true">↗</span></a></li>
+          </ul></div>
+        </div>
+        <div class="site-footer-accreditations" aria-label="Professional accreditations">
+          <img class="site-footer-accreditation-ncps" src="${root}images/accreditation-ncps-psa.jpg" alt="NCPS Accredited member and Professional Standards Authority accredited register badges" loading="lazy" decoding="async">
+          <img src="${root}images/accreditation-bacp-psa.jpg" alt="BACP Registered Member 402346 and Professional Standards Authority accredited register badges" loading="lazy" decoding="async">
         </div>
         <div class="site-footer-bottom"><small>© ${new Date().getFullYear()} Varam Life Reset. All rights reserved.</small><span class="site-footer-note">Therapy is the deepest form of self-care you could offer yourself.</span><button type="button" class="site-footer-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div>
       </div>

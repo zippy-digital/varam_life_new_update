@@ -81,6 +81,10 @@
   background: var(--varam-light-cream);
 }
 
+.service-card-image {
+  object-fit: cover;
+}
+
 .service-card-art {
   display: grid;
   place-items: center;
@@ -153,7 +157,7 @@
   margin-bottom: 40px;
   border-radius: 14px;
   background: var(--varam-light-cream);
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .service-detail-page h1 {

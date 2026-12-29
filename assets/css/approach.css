@@ -62,6 +62,11 @@
   box-shadow: 0 9px 22px #5942221b;
 }
 
+.approach-card:last-child {
+  grid-column: 1 / -1;
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
 .approach-card-visual {
   display: block;
   width: 100%;
@@ -166,6 +171,10 @@
   }
 
   .approach-card {
+    grid-template-columns: 1fr;
+  }
+
+  .approach-card:last-child {
     grid-template-columns: 1fr;
   }
 

@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const crypto = require("node:crypto");
+const nodemailer = require("nodemailer");
 const bcrypt = require("bcryptjs");
 const cors = require("cors");
 const express = require("express");
@@ -30,11 +31,33 @@ const allowedOrigins = new Set(
 const appointmentStatuses = ["Pending", "Confirmed", "Rescheduled", "Completed", "Cancelled", "Rejected"];
 const enquiryStatuses = ["New", "In Progress", "Closed"];
 const slotStatuses = ["Available", "Blocked"];
+const bookingServices = {
+  "initial-consultation-assessment": "Initial Consultation / Assessment Session",
+  "short-term-solution-focused-counselling": "Short-Term, Solution-Focused Counselling (e.g., 6–12 sessions)",
+  "open-ended-integrative-psychotherapy": "Open-Ended / Long-Term Integrative Psychotherapy",
+  "single-session-therapy": "Single-Session Therapy (SST) / One-Off Consultations",
+  "psychoeducational-skills-workshops": "Psychoeducational & Skills Workshops",
+  "themed-support-groups": "Themed Support Groups",
+  "experiential-interpersonal-process-groups": "Experiential & Interpersonal Process Groups",
+};
+const freeBookingServiceIds = new Set(
+  (process.env.FREE_BOOKING_SERVICE_IDS || "initial-consultation-assessment")
+    .split(",").map((serviceId) => serviceId.trim()).filter(Boolean),
+);
+const smtpTransport = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
+  ? nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: process.env.SMTP_SECURE === "true",
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  })
+  : null;
 
 app.disable("x-powered-by");
 app.use(helmet());
 const standardJsonParser = express.json({ limit: "32kb" });
 const insightsJsonParser = express.json({ limit: "512kb" });
+const bookingJsonParser = express.json({ limit: "5mb" });
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.has(origin)) return callback(null, true);
@@ -44,7 +67,9 @@ app.use(cors({
   methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
 }));
 app.use((req, res, next) => {
-  const parser = req.path.startsWith("/api/admin/insights") ? insightsJsonParser : standardJsonParser;
+  const parser = req.path === "/api/bookings"
+    ? bookingJsonParser
+    : req.path.startsWith("/api/admin/insights") ? insightsJsonParser : standardJsonParser;
   parser(req, res, next);
 });
 app.use((req, res, next) => {
@@ -166,6 +191,20 @@ function sanitizeInsightBody(value) {
       a: ["href", "title", "target", "rel"],
       img: ["src", "alt", "title", "width", "height"],
       code: ["class"],
+      p: ["style"],
+      div: ["style"],
+      h2: ["style"],
+      h3: ["style"],
+      h4: ["style"],
+      blockquote: ["style"],
+    },
+    allowedStyles: {
+      p: { "text-align": [/^(left|center|right|justify)$/] },
+      div: { "text-align": [/^(left|center|right|justify)$/] },
+      h2: { "text-align": [/^(left|center|right|justify)$/] },
+      h3: { "text-align": [/^(left|center|right|justify)$/] },
+      h4: { "text-align": [/^(left|center|right|justify)$/] },
+      blockquote: { "text-align": [/^(left|center|right|justify)$/] },
     },
     allowedSchemes: ["http", "https", "mailto"],
     allowedSchemesByTag: { img: ["http", "https"] },
@@ -308,9 +347,53 @@ function mapAppointment(row) {
     mode: row.mode,
     status: row.status,
     paymentStatus: row.payment_status,
+    hasPaymentScreenshot: Boolean(row.has_payment_screenshot ?? row.payment_screenshot),
+    meetingLink: row.meeting_link || "",
+    confirmationSentAt: row.confirmation_sent_at || null,
     source: row.source,
     createdAt: row.created_at,
   };
+}
+
+function readPaymentScreenshot(value) {
+  if (typeof value !== "string") fail(400, "Upload a payment screenshot before submitting the booking.");
+  const match = value.match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
+  if (!match) fail(400, "Use a PNG, JPG, or WebP payment screenshot.");
+  const [, mimeType, encoded] = match;
+  const bytes = Buffer.from(encoded, "base64");
+  if (!bytes.length || bytes.length > 3 * 1024 * 1024) fail(400, "Payment screenshots must be 3 MB or smaller.");
+  const signatures = {
+    "image/png": bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])),
+    "image/jpeg": bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff,
+    "image/webp": bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP",
+  };
+  if (!signatures[mimeType]) fail(400, "The uploaded file does not match its image type.");
+  return { bytes, mimeType };
+}
+
+function requireConfirmationEmail() {
+  if (!smtpTransport || !(process.env.EMAIL_FROM || process.env.SMTP_USER)) {
+    fail(503, "Payment can be verified after Gmail SMTP credentials are configured in the backend environment.");
+  }
+}
+
+async function emailBookingConfirmation(appointment) {
+  requireConfirmationEmail();
+  await smtpTransport.sendMail({
+    from: process.env.EMAIL_FROM || process.env.SMTP_USER,
+    to: appointment.email,
+    subject: "Your Varam Life Reset session is confirmed",
+    text: [
+      `Hello ${appointment.name},`,
+      "",
+      `Your ${appointment.service} session is confirmed for ${appointment.date} at ${appointment.time}.`,
+      `Session format: ${appointment.mode}.`,
+      appointment.meetingLink ? `Meeting link: ${appointment.meetingLink}` : "",
+      "",
+      "Warmly,",
+      "Varam Life Reset",
+    ].filter(Boolean).join("\n"),
+  });
 }
 
 function mapSlot(row) {
@@ -379,6 +462,11 @@ async function getBookingSettings() {
   return rows[0]?.setting_value || defaultSettings;
 }
 
+function getPaymentInstructions(settings = {}) {
+  return settings.paymentInstructions || process.env.PAYMENT_INSTRUCTIONS
+    || "Please pay by UK bank transfer using the payment details provided by the practice, then upload your payment confirmation.";
+}
+
 async function withTransaction(callback) {
   const client = await pool.connect();
   try {
@@ -410,6 +498,22 @@ app.post("/api/auth/login", publicSubmissionLimit, async (req, res) => {
 
 app.get("/api/auth/me", authenticate, (req, res) => {
   res.json({ email: req.admin.email });
+});
+
+app.patch("/api/auth/password", authenticate, async (req, res) => {
+  const currentPassword = req.body.currentPassword;
+  const newPassword = req.body.newPassword;
+  if (typeof currentPassword !== "string" || !currentPassword.length
+    || typeof newPassword !== "string" || newPassword.length < 12 || newPassword.length > 200) {
+    return res.status(400).json({ message: "Enter your current password and choose a new password with at least 12 characters." });
+  }
+  const { rows } = await pool.query("SELECT password_hash FROM admins WHERE id = $1", [req.admin.id]);
+  if (!rows[0] || !(await bcrypt.compare(currentPassword, rows[0].password_hash))) {
+    return res.status(400).json({ message: "Your current password is incorrect." });
+  }
+  const passwordHash = await bcrypt.hash(newPassword, 12);
+  await pool.query("UPDATE admins SET password_hash = $1 WHERE id = $2", [passwordHash, req.admin.id]);
+  return res.json({ message: "Your admin password has been changed." });
 });
 
 app.get("/api/insights", async (req, res) => {
@@ -691,7 +795,12 @@ app.delete("/api/enquiries/:id", authenticate, async (req, res) => {
 
 app.get("/api/booking-options", async (req, res) => {
   const settings = await getBookingSettings();
-  return res.json({ sessionDurations: settings.sessionDurations, timezone: settings.timezone });
+  return res.json({
+    sessionDurations: settings.sessionDurations,
+    timezone: settings.timezone,
+    freeServiceIds: settings.freeServiceIds || [...freeBookingServiceIds],
+    paymentInstructions: getPaymentInstructions(settings),
+  });
 });
 
 app.get("/api/slots", async (req, res) => {
@@ -758,6 +867,8 @@ app.post("/api/bookings", publicSubmissionLimit, async (req, res) => {
   if (!validEmail(email)) return res.status(400).json({ message: "Enter a valid email address." });
   const phone = requiredText(req.body.phone, "Phone", 50);
   const service = requiredText(req.body.service, "Service", 160);
+  const serviceId = requiredText(req.body.serviceId, "Service", 80);
+  if (bookingServices[serviceId] !== service) return res.status(400).json({ message: "Choose a valid service." });
   const date = req.body.date;
   const time = req.body.time;
   if (!validDate(date) || !validTime(time)) return res.status(400).json({ message: "Choose a valid booking date and time." });
@@ -765,6 +876,9 @@ app.post("/api/bookings", publicSubmissionLimit, async (req, res) => {
   const mode = ["Online", "In-person"].includes(req.body.mode) ? req.body.mode : "Online";
   if (req.body.consent !== true) return res.status(400).json({ message: "Consent is required before submitting a booking request." });
   const settings = await getBookingSettings();
+  const configuredFreeServices = new Set(settings.freeServiceIds || [...freeBookingServiceIds]);
+  const paymentRequired = !configuredFreeServices.has(serviceId);
+  const paymentScreenshot = paymentRequired ? readPaymentScreenshot(req.body.paymentScreenshot) : null;
   if (!settings.sessionDurations.includes(duration)
     || !slotFitsAvailability(settings, date, time, duration)
     || !isFutureSlot(date, time, settings.timezone)) {
@@ -833,14 +947,18 @@ app.post("/api/bookings", publicSubmissionLimit, async (req, res) => {
     }
     const { rows } = await client.query(
       `INSERT INTO appointments
-        (name, email, phone, service, session_date, start_time, duration_minutes, mode, message, slot_id)
-       VALUES ($1, $2, $3, $4, $5::date, $6::time, $7, $8, $9, $10)
+        (name, email, phone, service, session_date, start_time, duration_minutes, mode, message, slot_id,
+         payment_status, payment_screenshot, payment_screenshot_mime)
+       VALUES ($1, $2, $3, $4, $5::date, $6::time, $7, $8, $9, $10, $11, $12, $13)
        RETURNING id, name, email, phone, service, session_date::text AS session_date,
          to_char(start_time, 'HH24:MI') AS start_time, duration_minutes, mode, status,
-         payment_status, source, created_at`,
+         payment_status, source, created_at, payment_screenshot IS NOT NULL AS has_payment_screenshot,
+         meeting_link, confirmation_sent_at`,
       [
         name, email, phone, service, date, time, duration, mode,
         optionalText(req.body.message, 1000), slot.id,
+        paymentRequired ? "Pending Verification" : "Not Required",
+        paymentScreenshot?.bytes ?? null, paymentScreenshot?.mimeType ?? "",
       ],
     );
     await client.query(
@@ -856,15 +974,21 @@ app.post("/api/bookings", publicSubmissionLimit, async (req, res) => {
 });
 
 app.get("/api/appointments/settings", authenticate, async (req, res) => {
-  return res.json(await getBookingSettings());
+  const settings = await getBookingSettings();
+  return res.json({ ...settings, paymentInstructions: getPaymentInstructions(settings) });
 });
 
 app.put("/api/appointments/settings", authenticate, async (req, res) => {
   const settings = req.body;
   if (!Array.isArray(settings.weeklyHours) || settings.weeklyHours.length !== 7
     || !Array.isArray(settings.sessionDurations) || !settings.sessionDurations.length
-    || !Array.isArray(settings.blockedRanges)) {
+    || !Array.isArray(settings.blockedRanges)
+    || (settings.freeServiceIds !== undefined && !Array.isArray(settings.freeServiceIds))) {
     return res.status(400).json({ message: "Booking settings are incomplete." });
+  }
+  const freeServiceIds = [...new Set(settings.freeServiceIds || [...freeBookingServiceIds])];
+  if (freeServiceIds.some((serviceId) => typeof serviceId !== "string" || !Object.hasOwn(bookingServices, serviceId))) {
+    return res.status(400).json({ message: "Choose valid services for free bookings." });
   }
   const weeklyHours = settings.weeklyHours.map((hour, index) => {
     if (Number(hour.day) !== index || typeof hour.open !== "boolean"
@@ -892,7 +1016,10 @@ app.put("/api/appointments/settings", authenticate, async (req, res) => {
       label: optionalText(range.label, 120),
     };
   });
-  const updated = { timezone, weeklyHours, sessionDurations, capacityPerSlot, blockedRanges };
+  const paymentInstructions = settings.paymentInstructions === undefined
+    ? getPaymentInstructions()
+    : requiredText(settings.paymentInstructions, "Payment instructions", 600);
+  const updated = { timezone, weeklyHours, sessionDurations, capacityPerSlot, blockedRanges, freeServiceIds, paymentInstructions };
   const { rows } = await pool.query(
     `INSERT INTO app_settings (setting_key, setting_value) VALUES ('booking', $1::jsonb)
      ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value
@@ -902,12 +1029,28 @@ app.put("/api/appointments/settings", authenticate, async (req, res) => {
   return res.json(rows[0].setting_value);
 });
 
+app.get("/api/appointments/:id/payment-proof", authenticate, async (req, res) => {
+  const { rows } = await pool.query(
+    "SELECT payment_screenshot, payment_screenshot_mime FROM appointments WHERE id = $1",
+    [req.params.id],
+  );
+  if (!rows[0]?.payment_screenshot) return res.status(404).json({ message: "Payment screenshot not found." });
+  res.set({
+    "Content-Type": rows[0].payment_screenshot_mime,
+    "Content-Disposition": "inline; filename=payment-screenshot",
+    "Cache-Control": "private, no-store",
+    "X-Content-Type-Options": "nosniff",
+  });
+  return res.send(rows[0].payment_screenshot);
+});
+
 app.get("/api/appointments", authenticate, async (req, res) => {
   const [appointmentResult, slotResult, summaryResult] = await Promise.all([
     pool.query(
       `SELECT id, name, email, phone, service, session_date::text AS session_date,
         to_char(start_time, 'HH24:MI') AS start_time, duration_minutes, mode, status,
-        payment_status, source, created_at
+        payment_status, source, created_at, payment_screenshot IS NOT NULL AS has_payment_screenshot,
+        meeting_link, confirmation_sent_at
        FROM appointments ORDER BY session_date DESC, start_time DESC, id DESC`,
     ),
     pool.query(
@@ -918,6 +1061,7 @@ app.get("/api/appointments", authenticate, async (req, res) => {
     pool.query(
       `SELECT
         COUNT(*) FILTER (WHERE status = 'Pending')::int AS pending,
+        COUNT(*) FILTER (WHERE payment_status = 'Pending Verification')::int AS payment_review,
         COUNT(*) FILTER (WHERE status = 'Confirmed' AND session_date >= CURRENT_DATE)::int AS confirmed,
         COUNT(*) FILTER (WHERE session_date = CURRENT_DATE)::int AS today_count,
         COUNT(*) FILTER (WHERE status = 'Completed')::int AS completed
@@ -959,15 +1103,119 @@ app.post("/api/appointments", authenticate, async (req, res) => {
   return res.status(201).json(mapAppointment(rows[0]));
 });
 
+app.post("/api/appointments/:id/verify-payment", authenticate, async (req, res) => {
+  requireConfirmationEmail();
+  const { rows: currentRows } = await pool.query(
+    `SELECT id, name, email, service, session_date::text AS session_date,
+      to_char(start_time, 'HH24:MI') AS start_time, mode, slot_id, status,
+      payment_status, payment_screenshot IS NOT NULL AS has_payment_screenshot
+     FROM appointments WHERE id = $1`,
+    [req.params.id],
+  );
+  const current = currentRows[0];
+  if (!current) return res.status(404).json({ message: "Appointment not found." });
+  if (!current.has_payment_screenshot) return res.status(409).json({ message: "This booking has no payment screenshot to verify." });
+  const meetingLink = optionalText(req.body.meetingLink, 1000);
+  if (current.mode === "Online") {
+    let meetingUrl;
+    try { meetingUrl = new URL(meetingLink); } catch { fail(400, "Enter the online meeting link before confirming this booking."); }
+    if (meetingUrl.protocol !== "https:") fail(400, "The meeting link must use HTTPS.");
+  }
+
+  const { rows } = await pool.query(
+    `UPDATE appointments
+        SET payment_status = 'Verified', status = 'Confirmed', meeting_link = $1, confirmation_sent_at = NULL
+      WHERE id = $2
+      RETURNING id, name, email, phone, service, session_date::text AS session_date,
+        to_char(start_time, 'HH24:MI') AS start_time, duration_minutes, mode, status,
+        payment_status, source, created_at, payment_screenshot IS NOT NULL AS has_payment_screenshot,
+        meeting_link, confirmation_sent_at`,
+    [meetingLink, req.params.id],
+  );
+  const appointment = mapAppointment(rows[0]);
+  try {
+    await emailBookingConfirmation(appointment);
+    await pool.query("UPDATE appointments SET confirmation_sent_at = NOW() WHERE id = $1", [req.params.id]);
+    appointment.confirmationSentAt = new Date().toISOString();
+  } catch (error) {
+    console.error("Booking confirmation email failed:", error.message);
+    return res.status(502).json({ message: "Payment is verified and the booking is confirmed, but the confirmation email could not be sent. Check Gmail SMTP settings and use Resend confirmation." });
+  }
+  return res.json(appointment);
+});
+
+app.post("/api/appointments/:id/confirm-free", authenticate, async (req, res) => {
+  requireConfirmationEmail();
+  const { rows: currentRows } = await pool.query(
+    `SELECT id, payment_status, source, mode, status FROM appointments WHERE id = $1`,
+    [req.params.id],
+  );
+  const current = currentRows[0];
+  if (!current) return res.status(404).json({ message: "Appointment not found." });
+  if (current.source !== "Website" || current.payment_status !== "Not Required") {
+    return res.status(409).json({ message: "This booking is not marked as a free session." });
+  }
+  if (current.status !== "Pending") return res.status(409).json({ message: "Only pending free bookings can be confirmed here." });
+  const meetingLink = optionalText(req.body.meetingLink, 1000);
+  if (current.mode === "Online") {
+    let meetingUrl;
+    try { meetingUrl = new URL(meetingLink); } catch { fail(400, "Enter the online meeting link before confirming this booking."); }
+    if (meetingUrl.protocol !== "https:") fail(400, "The meeting link must use HTTPS.");
+  }
+  const { rows } = await pool.query(
+    `UPDATE appointments SET status = 'Confirmed', meeting_link = $1, confirmation_sent_at = NULL
+      WHERE id = $2
+      RETURNING id, name, email, phone, service, session_date::text AS session_date,
+        to_char(start_time, 'HH24:MI') AS start_time, duration_minutes, mode, status,
+        payment_status, source, created_at, payment_screenshot IS NOT NULL AS has_payment_screenshot,
+        meeting_link, confirmation_sent_at`,
+    [meetingLink, req.params.id],
+  );
+  const appointment = mapAppointment(rows[0]);
+  try {
+    await emailBookingConfirmation(appointment);
+    await pool.query("UPDATE appointments SET confirmation_sent_at = NOW() WHERE id = $1", [req.params.id]);
+    appointment.confirmationSentAt = new Date().toISOString();
+  } catch (error) {
+    console.error("Free booking confirmation email failed:", error.message);
+    return res.status(502).json({ message: "The free booking is confirmed, but its confirmation email could not be sent. Check Gmail SMTP settings and use Resend confirmation." });
+  }
+  return res.json(appointment);
+});
+
+app.post("/api/appointments/:id/resend-confirmation", authenticate, async (req, res) => {
+  requireConfirmationEmail();
+  const { rows } = await pool.query(
+    `SELECT id, name, email, service, session_date::text AS session_date,
+      to_char(start_time, 'HH24:MI') AS start_time, duration_minutes, mode, status,
+      payment_status, source, created_at, payment_screenshot IS NOT NULL AS has_payment_screenshot,
+      meeting_link, confirmation_sent_at
+     FROM appointments WHERE id = $1`,
+    [req.params.id],
+  );
+  if (!rows[0]) return res.status(404).json({ message: "Appointment not found." });
+  if (rows[0].status !== "Confirmed" || !["Verified", "Not Required"].includes(rows[0].payment_status)) {
+    return res.status(409).json({ message: "Verify payment or confirm this free booking before sending its confirmation." });
+  }
+  const appointment = mapAppointment(rows[0]);
+  await emailBookingConfirmation(appointment);
+  await pool.query("UPDATE appointments SET confirmation_sent_at = NOW() WHERE id = $1", [req.params.id]);
+  return res.json({ ...appointment, confirmationSentAt: new Date().toISOString() });
+});
+
 app.patch("/api/appointments/:id", authenticate, async (req, res) => {
   if (!appointmentStatuses.includes(req.body.status)) return res.status(400).json({ message: "Invalid appointment status." });
   const appointment = await withTransaction(async (client) => {
     const { rows: currentRows } = await client.query(
-      "SELECT id, status, slot_id FROM appointments WHERE id = $1 FOR UPDATE",
+      "SELECT id, status, slot_id, source, payment_status, meeting_link FROM appointments WHERE id = $1 FOR UPDATE",
       [req.params.id],
     );
     const current = currentRows[0];
     if (!current) return null;
+    if (req.body.status === "Confirmed" && current.source === "Website"
+      && (!["Verified", "Not Required"].includes(current.payment_status) || !current.meeting_link)) {
+      fail(409, "Verify payment and add the meeting link before confirming this booking.");
+    }
     const releasing = !["Cancelled", "Rejected"].includes(current.status) && ["Cancelled", "Rejected"].includes(req.body.status);
     const restoring = ["Cancelled", "Rejected"].includes(current.status) && !["Cancelled", "Rejected"].includes(req.body.status);
     if (current.slot_id && releasing) {
@@ -994,7 +1242,13 @@ app.patch("/api/appointments/:id", authenticate, async (req, res) => {
       );
     }
     const { rows } = await client.query(
-      `UPDATE appointments SET status = $1 WHERE id = $2
+      `UPDATE appointments
+          SET status = $1,
+              payment_status = CASE
+                WHEN payment_status = 'Pending Verification' AND $1 IN ('Cancelled', 'Rejected') THEN $1
+                ELSE payment_status
+              END
+        WHERE id = $2
        RETURNING id, name, email, phone, service, session_date::text AS session_date,
          to_char(start_time, 'HH24:MI') AS start_time, duration_minutes, mode, status,
          payment_status, source, created_at`,

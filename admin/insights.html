@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7E6C2">
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=1">
   <title>Manage Insights | Varam Life Reset</title>
-  <link rel="stylesheet" href="../assets/css/site.css">
-  <script defer src="../assets/js/site.js?v=insights-1"></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=site-font-scale-1">
+  <script defer src="../assets/js/site.js?v=sticky-navbar-1"></script>
   <script defer src="../assets/js/api.js"></script>
-  <script defer src="../assets/js/admin-insights.js"></script>
+  <script defer src="../assets/js/admin-insights.js?v=editor-tools-2"></script>
 </head>
 <body>
   <div data-site-header></div>
@@ -51,19 +51,32 @@
           <div class="admin-insight-field">
             <span>Article content <small>Required</small></span>
             <div class="insight-editor-toolbar" role="toolbar" aria-label="Article formatting">
+              <button type="button" data-command="formatBlock" data-value="p" aria-label="Paragraph">P</button>
               <button type="button" data-command="formatBlock" data-value="h2" aria-label="Heading">H2</button>
               <button type="button" data-command="formatBlock" data-value="h3" aria-label="Subheading">H3</button>
+              <button type="button" data-command="formatBlock" data-value="h4" aria-label="Small heading">H4</button>
+              <button type="button" data-command="formatBlock" data-value="pre" aria-label="Code block">Code</button>
               <span aria-hidden="true"></span>
               <button type="button" data-command="bold" aria-label="Bold"><strong>B</strong></button>
               <button type="button" data-command="italic" aria-label="Italic"><em>I</em></button>
               <button type="button" data-command="underline" aria-label="Underline"><u>U</u></button>
+              <button type="button" data-command="strikeThrough" aria-label="Strikethrough"><s>S</s></button>
               <span aria-hidden="true"></span>
               <button type="button" data-command="insertUnorderedList" aria-label="Bulleted list">• List</button>
               <button type="button" data-command="insertOrderedList" aria-label="Numbered list">1. List</button>
               <button type="button" data-command="formatBlock" data-value="blockquote" aria-label="Quote">❝</button>
               <span aria-hidden="true"></span>
+              <button type="button" data-command="justifyLeft" aria-label="Align left">⇤</button>
+              <button type="button" data-command="justifyCenter" aria-label="Align center">↔</button>
+              <button type="button" data-command="justifyRight" aria-label="Align right">⇥</button>
+              <span aria-hidden="true"></span>
               <button type="button" id="insight-insert-link" aria-label="Insert link">↗ Link</button>
+              <button type="button" data-command="unlink" aria-label="Remove link">Unlink</button>
               <button type="button" id="insight-insert-image" aria-label="Insert image">▧ Image</button>
+              <button type="button" data-command="insertHorizontalRule" aria-label="Insert divider">— Divider</button>
+              <span aria-hidden="true"></span>
+              <button type="button" data-command="undo" aria-label="Undo">↶</button>
+              <button type="button" data-command="redo" aria-label="Redo">↷</button>
               <button type="button" data-command="removeFormat" aria-label="Remove formatting">Tx</button>
             </div>
             <div class="admin-insight-writing-layout">
@@ -74,6 +87,7 @@
               </div>
             </div>
             <small class="admin-insight-hint">Use the toolbar to format your writing. Pasted text is kept as plain text; unsafe HTML is removed when you save.</small>
+            <small class="admin-insight-word-count" id="insight-word-count" aria-live="polite">0 words · 1 min read</small>
           </div>
         </div>
 

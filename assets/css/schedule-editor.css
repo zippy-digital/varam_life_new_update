@@ -63,7 +63,7 @@
 /* Summary Strip */
 .avail-page .avail-summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -447,6 +447,70 @@
   background: var(--varam-chocolate);
   border-color: var(--varam-chocolate);
   color: var(--varam-light-cream);
+}
+
+.avail-page .avail-free-service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.avail-page .avail-free-service-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--varam-soft-border);
+  border-radius: 10px;
+  background: var(--varam-light-cream);
+  color: var(--varam-deep-brown);
+  cursor: pointer;
+}
+
+.avail-page .avail-free-service-option.is-free {
+  border-color: var(--varam-terracotta);
+  background: color-mix(in srgb, var(--varam-cream) 65%, var(--varam-light-cream));
+}
+
+.avail-page .avail-free-service-option input {
+  margin-top: 3px;
+  accent-color: var(--varam-terracotta);
+}
+
+.avail-page .avail-free-service-option span {
+  display: grid;
+  gap: 5px;
+}
+
+.avail-page .avail-free-service-option strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.avail-page .avail-free-service-option small {
+  color: var(--varam-terracotta);
+  font-size: 11px;
+}
+
+.avail-page .avail-payment-instructions {
+  display: grid;
+  gap: 8px;
+  max-width: 780px;
+  color: var(--varam-chocolate);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.avail-page .avail-payment-instructions textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 12px 14px;
+  border: 1px solid var(--varam-soft-border);
+  border-radius: 9px;
+  background: #fffdf9;
+  color: var(--varam-deep-brown);
+  font: 400 13px/1.6 var(--font-ui);
+  resize: vertical;
 }
 
 .avail-page .avail-chip-check {

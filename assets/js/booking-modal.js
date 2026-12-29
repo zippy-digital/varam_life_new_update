@@ -1,5 +1,7 @@
 (() => {
   let timeZone = "Asia/Kolkata";
+  let paymentOptionsPromise;
+  let freeServiceIds = ["initial-consultation-assessment"];
   const serviceOptions = [
     ["Initial Consultation / Assessment Session", "initial-consultation-assessment"],
     ["Short-Term, Solution-Focused Counselling (e.g., 6–12 sessions)", "short-term-solution-focused-counselling"],
@@ -108,6 +110,15 @@
                 <span>Anything you’d like us to know? <small>Optional</small></span>
                 <textarea name="message" rows="3" maxlength="1000"></textarea>
               </label>
+              <div class="session-booking-field session-booking-field-full session-booking-payment-note">
+                <span>Payment and verification</span>
+                <p id="session-booking-payment-instructions">Please pay by UK bank transfer using the payment details provided by the practice, then upload your payment confirmation.</p>
+              </div>
+              <label class="session-booking-field session-booking-field-full">
+                <span>Payment screenshot *</span>
+                <input name="paymentScreenshotFile" type="file" accept="image/png,image/jpeg,image/webp" required>
+                <small>PNG, JPG or WebP, up to 3 MB. Your booking is confirmed after the practice verifies payment.</small>
+              </label>
             </div>
             <label class="session-booking-consent">
               <input type="checkbox" name="consent" required>
@@ -124,7 +135,7 @@
             <span class="session-booking-success-mark" aria-hidden="true">✓</span>
             <span class="session-booking-kicker">YOUR NEXT STEP IS TAKEN</span>
             <h3>Thank you for reaching out.</h3>
-            <p>Your session request has been received. The practice will contact you to confirm the details.</p>
+            <p>Your booking request has been received. The practice will verify any required payment and email your confirmation and meeting link.</p>
             <button class="session-booking-primary" id="session-booking-done" type="button">Done</button>
           </section>
         </section>
@@ -242,6 +253,31 @@
     }
   }
 
+  function fileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Could not read the payment screenshot. Please choose it again."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function updatePaymentFields() {
+    const selectedServiceId = serviceInput.selectedOptions[0]?.dataset.serviceId;
+    const free = freeServiceIds.includes(selectedServiceId);
+    document.querySelector(".session-booking-payment-note").hidden = free;
+    detailsForm.elements.paymentScreenshotFile.closest("label").hidden = free;
+    detailsForm.elements.paymentScreenshotFile.required = !free;
+  }
+
+  async function loadPaymentInstructions() {
+    if (!paymentOptionsPromise) paymentOptionsPromise = window.varamApi("/booking-options");
+    const options = await paymentOptionsPromise;
+    document.querySelector("#session-booking-payment-instructions").textContent = options.paymentInstructions;
+    freeServiceIds = options.freeServiceIds || [];
+    updatePaymentFields();
+  }
+
   function renderCalendar() {
     const year = monthCursor.getFullYear();
     const month = monthCursor.getMonth();
@@ -301,6 +337,7 @@
     slotStatus.textContent = "Checking available times…";
     try {
       await ensureApi();
+      await loadPaymentInstructions();
       const fetchSlots = (date) => {
         const query = new URLSearchParams({
           date,
@@ -407,6 +444,7 @@
     detailsStatus.textContent = "";
     const serviceOption = [...serviceInput.options].find((option) => option.dataset.serviceId === serviceId);
     if (serviceOption) serviceInput.value = serviceOption.value;
+    updatePaymentFields();
     modeInput.value = "Online";
     setStep("schedule");
     updateSelection();
@@ -458,6 +496,7 @@
     serviceInput.focus();
   });
   document.querySelector("#session-booking-back").addEventListener("click", () => setStep("schedule"));
+  serviceInput.addEventListener("change", updatePaymentFields);
 
   detailsForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -466,12 +505,21 @@
     submitButton.disabled = true;
     submitButton.textContent = "Sending request…";
     const payload = Object.fromEntries(new FormData(detailsForm));
+    const selectedServiceId = serviceInput.selectedOptions[0].dataset.serviceId;
+    payload.serviceId = selectedServiceId;
     payload.date = selectedDate;
     payload.time = selectedTime;
     payload.durationMinutes = Number(durationInput.value);
     payload.mode = modeInput.value;
     payload.consent = detailsForm.elements.consent.checked;
     try {
+      if (!freeServiceIds.includes(selectedServiceId)) {
+        const screenshot = detailsForm.elements.paymentScreenshotFile.files[0];
+        if (!screenshot) throw new Error("Upload a payment screenshot before submitting the booking.");
+        if (screenshot.size > 3 * 1024 * 1024) throw new Error("Payment screenshots must be 3 MB or smaller.");
+        payload.paymentScreenshot = await fileAsDataUrl(screenshot);
+      }
+      delete payload.paymentScreenshotFile;
       await ensureApi();
       await window.varamApi("/bookings", { method: "POST", body: payload });
       setStep("success");

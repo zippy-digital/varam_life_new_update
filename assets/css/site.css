@@ -1,21 +1,21 @@
 @import url("./styles.css");
 @import url("./about.css?v=about-home-alignment-1");
-@import url("./home.css?v=home-motion-1");
-@import url("./approach.css");
-@import url("./therapist.css?v=therapist-theme-1");
+@import url("./home.css?v=home-footer-spacing-1");
+@import url("./approach.css?v=approach-card-layout-2");
+@import url("./therapist.css?v=therapist-experience-spacing-2");
 @import url("./contact.css");
 @import url("./booking-modal.css?v=transition-1");
-@import url("./footer.css");
+@import url("./footer.css?v=footer-accreditations-7");
 @import url("./admin.css");
 @import url("./admin-appointments.css");
 @import url("./admin-settings.css");
 @import url("./theme.css");
-@import url("./typography.css");
 @import url("./schedule-editor.css");
 @import url("./service-pages.css");
 @import url("./page-builder.css");
 @import url("./admin-reviews.css");
-@import url("./insights.css");
+@import url("./insights.css?v=insight-editor-toolbar-2");
+@import url("./typography.css?v=site-font-scale-1");
 
 [hidden] {
   display: none !important;
@@ -24,6 +24,7 @@
 .site-header {
   height: 86px;
   gap: clamp(16px, 2vw, 28px);
+  position: relative;
   background: var(--varam-cream);
   border-bottom: 1px solid var(--varam-soft-border);
   box-shadow: none;
@@ -32,21 +33,19 @@
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-body:has(.home-page) [data-site-header] {
+[data-site-header] {
   position: sticky;
   top: 0;
   z-index: 20;
+}
+
+body:has(.home-page) [data-site-header] {
   margin-bottom: -86px;
 }
 
 body:has(.home-page) .home-hero {
   min-height: max(580px, 100svh);
   padding-top: 161px;
-}
-
-body:has(.home-page) .site-header {
-  position: relative;
-  top: auto;
 }
 
 .site-header .site-brand-logo-default {

@@ -91,4 +91,39 @@ document.querySelector("#logout").addEventListener("click", () => {
   localStorage.removeItem("varam_admin_token");
   location.href = "login.html";
 });
+const passwordDialog = document.querySelector("#change-password-dialog");
+const passwordForm = document.querySelector("#change-password-form");
+const passwordStatus = document.querySelector("#password-change-status");
+document.querySelector("#change-password").addEventListener("click", () => {
+  passwordForm.reset();
+  passwordStatus.hidden = true;
+  passwordDialog.showModal();
+});
+document.querySelector("#close-password-dialog").addEventListener("click", () => passwordDialog.close());
+passwordForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const submit = passwordForm.querySelector('[type="submit"]');
+  passwordStatus.hidden = true;
+  if (passwordForm.elements.newPassword.value !== passwordForm.elements.confirmPassword.value) {
+    passwordStatus.textContent = "The new passwords do not match.";
+    passwordStatus.hidden = false;
+    return;
+  }
+  submit.disabled = true;
+  try {
+    const result = await varamApi("/auth/password", {
+      method: "PATCH",
+      body: {
+        currentPassword: passwordForm.elements.currentPassword.value,
+        newPassword: passwordForm.elements.newPassword.value,
+      },
+    });
+    passwordDialog.close();
+    showStatus(result.message || "Your password has been changed.");
+    passwordForm.reset();
+  } catch (error) {
+    passwordStatus.textContent = error.message || "Could not change the password.";
+    passwordStatus.hidden = false;
+  } finally { submit.disabled = false; }
+});
 loadDashboard();

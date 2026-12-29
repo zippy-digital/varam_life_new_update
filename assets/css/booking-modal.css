@@ -687,6 +687,20 @@
   grid-column: 1 / -1;
 }
 
+.session-booking-payment-note {
+  padding: 13px 15px;
+  border-left: 3px solid var(--varam-terracotta);
+  background: rgba(255, 247, 232, 0.08);
+}
+
+.session-booking-payment-note p,
+.session-booking-field > small {
+  margin: 7px 0 0;
+  color: rgba(255, 247, 232, 0.78);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
 .session-booking-field input,
 .session-booking-field select,
 .session-booking-field textarea {

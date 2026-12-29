@@ -14,11 +14,11 @@
     [".site-header .brand", ".site-header .mobile-toggle", ".site-header .nav-links > *"],
     [".home-hero-copy > *", ".home-hero-image"],
     [".home-therapist-desk-heading", ".home-therapist-portrait", ".home-therapist-desk-copy > p", ".home-therapist-desk-links > *"],
-    [".home-services-heading > *", ".home-services-intro > *", ".home-service-card", ".home-services-all"],
+    [".home-services-heading > *", ".home-services-intro > *", ".home-service-card", ".home-service-more-card"],
     [".home-insights-header > *", ".home-insight-card"],
     [".home-reviews-header > *", ".home-reviews-summary", ".home-reviews-list > *:not(.home-reviews-sentinel)", ".home-reviews-pagination > *"],
     [".home-promise .about-promise-inner > *"],
-    [".site-footer-banner-copy", ".site-footer-banner-actions", ".site-footer-grid > *", ".site-footer-bottom > *"],
+    [".site-footer-banner-copy", ".site-footer-banner-actions", ".site-footer-grid > *"],
   ];
   let revealIndex = 0;
 

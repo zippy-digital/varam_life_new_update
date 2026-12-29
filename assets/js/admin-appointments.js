@@ -20,6 +20,7 @@ async function load() {
     const summary = data.summary || {};
     for (const [id, value] of Object.entries({
       "pending-count": summary.pending || 0,
+      "payment-review-count": summary.payment_review || 0,
       "confirmed-count": summary.confirmed || 0,
       "today-count": summary.todayCount || 0,
       "completed-count": summary.completed || 0,
@@ -44,6 +45,7 @@ function render() {
       <div class="appt-row-top"><strong>${escapeText(item.name)}</strong><span class="appt-badge">${escapeText(item.status)}</span></div>
       <div class="appt-row-meta"><span>${escapeText(item.service)}</span> · <span>${escapeText(item.date)} at ${escapeText(item.time)}</span> · <span>${escapeText(item.mode)}</span></div>
       <div class="appt-row-meta"><a href="mailto:${escapeText(item.email)}">${escapeText(item.email)}</a> · ${escapeText(item.phone || "")} · ${escapeText(item.paymentStatus || "Unpaid")}</div>
+      ${item.hasPaymentScreenshot ? `<div class="appt-payment-review"><button type="button" class="button button-outline" data-view-proof>View payment screenshot</button><img class="appt-payment-proof-preview" data-proof-preview alt="Uploaded payment screenshot" hidden>${item.paymentStatus === "Verified" && item.status === "Confirmed" ? `<p>${item.confirmationSentAt ? "Confirmation email sent." : "Confirmation email is not marked as sent."} ${item.meetingLink ? `<a href="${escapeText(item.meetingLink)}" target="_blank" rel="noopener noreferrer">Meeting link ↗</a>` : ""}</p><button type="button" class="button button-outline" data-resend-confirmation>Resend confirmation</button>` : item.status === "Pending" ? `<label>Meeting link${item.mode === "Online" ? " *" : ""}<input type="url" data-meeting-link placeholder="https://…"${item.mode === "Online" ? " required" : ""}></label><button type="button" class="button button-dark" data-verify-payment>Verify payment and email confirmation</button>` : ""}</div>` : item.paymentStatus === "Not Required" ? `<div class="appt-payment-review"><p>Free session · no payment proof required.</p>${item.status === "Confirmed" ? `<p>${item.confirmationSentAt ? "Confirmation email sent." : "Confirmation email is not marked as sent."} ${item.meetingLink ? `<a href="${escapeText(item.meetingLink)}" target="_blank" rel="noopener noreferrer">Meeting link ↗</a>` : ""}</p><button type="button" class="button button-outline" data-resend-confirmation>Resend confirmation</button>` : item.status === "Pending" ? `<label>Meeting link${item.mode === "Online" ? " *" : ""}<input type="url" data-meeting-link placeholder="https://…"${item.mode === "Online" ? " required" : ""}></label><button type="button" class="button button-dark" data-confirm-free>Confirm free booking and email client</button>` : `<p>Free session · ${escapeText(item.status)}.</p>`}</div>` : ""}
       <label>Update status <select data-status><option${item.status === "Pending" ? " selected" : ""}>Pending</option><option${item.status === "Confirmed" ? " selected" : ""}>Confirmed</option><option${item.status === "Rescheduled" ? " selected" : ""}>Rescheduled</option><option${item.status === "Completed" ? " selected" : ""}>Completed</option><option${item.status === "Cancelled" ? " selected" : ""}>Cancelled</option><option${item.status === "Rejected" ? " selected" : ""}>Rejected</option></select></label>
       <button type="button" class="delete-button" data-delete-appointment="${escapeText(item._id)}">Delete appointment</button>
     </article>`).join("") : '<p class="appt-empty-msg">No appointments match your current filters.</p>';
@@ -58,6 +60,58 @@ function render() {
     if (!confirm("Delete this appointment permanently?")) return;
     try { await varamApi(`/appointments/${encodeURIComponent(button.dataset.deleteAppointment)}`, { method: "DELETE" }); message("Appointment deleted and slot released."); await load(); }
     catch (error) { message(error.message); }
+  }));
+  appointmentList.querySelectorAll("[data-view-proof]").forEach((button) => button.addEventListener("click", async () => {
+    const row = button.closest("[data-appointment]");
+    const preview = row.querySelector("[data-proof-preview]");
+    try {
+      const token = localStorage.getItem("varam_admin_token");
+      const response = await fetch(`${window.VARAM_API_BASE}/appointments/${encodeURIComponent(row.dataset.appointment)}/payment-proof`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) throw new Error("Could not load the payment screenshot.");
+      const reader = new FileReader();
+      const screenshotBlob = await response.blob();
+      const screenshotData = await new Promise((resolve, reject) => {
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not display the payment screenshot."));
+        reader.readAsDataURL(screenshotBlob);
+      });
+      preview.src = screenshotData;
+      preview.hidden = false;
+    } catch (error) { message(error.message); }
+  }));
+  appointmentList.querySelectorAll("[data-verify-payment]").forEach((button) => button.addEventListener("click", async () => {
+    const row = button.closest("[data-appointment]");
+    const link = row.querySelector("[data-meeting-link]");
+    if (link.required && !link.value.trim()) { link.reportValidity(); return; }
+    try {
+      await varamApi(`/appointments/${encodeURIComponent(row.dataset.appointment)}/verify-payment`, {
+        method: "POST", body: { meetingLink: link.value.trim() },
+      });
+      message("Payment verified, booking confirmed, and confirmation email sent.");
+      await load();
+    } catch (error) { message(error.message); }
+  }));
+  appointmentList.querySelectorAll("[data-confirm-free]").forEach((button) => button.addEventListener("click", async () => {
+    const row = button.closest("[data-appointment]");
+    const link = row.querySelector("[data-meeting-link]");
+    if (link.required && !link.value.trim()) { link.reportValidity(); return; }
+    try {
+      await varamApi(`/appointments/${encodeURIComponent(row.dataset.appointment)}/confirm-free`, {
+        method: "POST", body: { meetingLink: link.value.trim() },
+      });
+      message("Free booking confirmed and confirmation email sent.");
+      await load();
+    } catch (error) { message(error.message); }
+  }));
+  appointmentList.querySelectorAll("[data-resend-confirmation]").forEach((button) => button.addEventListener("click", async () => {
+    const id = button.closest("[data-appointment]").dataset.appointment;
+    try {
+      await varamApi(`/appointments/${encodeURIComponent(id)}/resend-confirmation`, { method: "POST" });
+      message("Booking confirmation email sent again.");
+      await load();
+    } catch (error) { message(error.message); }
   }));
   slotList.querySelectorAll("[data-toggle-slot]").forEach((button) => button.addEventListener("click", async () => {
     const row = button.closest("[data-slot]");
